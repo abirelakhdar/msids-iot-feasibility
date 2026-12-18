@@ -1,0 +1,50 @@
+{
+ "training": {
+  "seed": 1,
+  "days": 60,
+  "requests": 566
+ },
+ "features": [
+  "requests",
+  "refused",
+  "max_device_changes",
+  "devices",
+  "hour_sin",
+  "hour_cos",
+  "median_gap"
+ ],
+ "window_seconds": 600,
+ "model": "IsolationForest(n_estimators=100, contamination=0.01, random_state=0)",
+ "accounts": {
+  "admin_01": {
+   "windows": 480,
+   "flagged_in_training": 5,
+   "highest_counts": {
+    "requests": 3,
+    "refused": 0,
+    "max_device_changes": 2,
+    "devices": 2
+   }
+  },
+  "guest_01": {
+   "windows": 34,
+   "flagged_in_training": 1,
+   "highest_counts": {
+    "requests": 1,
+    "refused": 0,
+    "max_device_changes": 1,
+    "devices": 1
+   }
+  },
+  "user_01": {
+   "windows": 52,
+   "flagged_in_training": 1,
+   "highest_counts": {
+    "requests": 1,
+    "refused": 0,
+    "max_device_changes": 1,
+    "devices": 1
+   }
+  }
+ }
+}

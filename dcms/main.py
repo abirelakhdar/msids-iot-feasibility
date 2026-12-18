@@ -15,6 +15,9 @@ DEVICES = {
     "lock_01": {"device_type": "lock", "state": {"locked": True}},
 }
 FACTORY = copy.deepcopy(DEVICES)
+# When the platform serves several homes, each home given by `?home=` has its own
+# devices, made on first use; without it, DEVICES is used, as before.
+HOMES: dict[str, dict[str, Any]] = {}
 SIMULATION_MODE = os.getenv("SIMULATION_MODE") == "1"
 
 
@@ -26,8 +29,16 @@ class ActionRequest(BaseModel):
 app = FastAPI(title="DCMS")
 
 
-def get_device(device_id: str) -> dict[str, Any]:
-    device = DEVICES.get(device_id)
+def devices_of(home: str | None) -> dict[str, Any]:
+    if home is None:
+        return DEVICES
+    if home not in HOMES:
+        HOMES[home] = copy.deepcopy(FACTORY)
+    return HOMES[home]
+
+
+def get_device(device_id: str, home: str | None = None) -> dict[str, Any]:
+    device = devices_of(home).get(device_id)
     if device is None:
         raise HTTPException(status_code=404, detail=f"unknown device '{device_id}'")
     return device
@@ -74,24 +85,25 @@ def reset():
         raise HTTPException(status_code=403, detail="reset is only available in simulation mode")
     for device_id, device in FACTORY.items():
         DEVICES[device_id]["state"] = copy.deepcopy(device["state"])
+    HOMES.clear()
     return DEVICES
 
 
 @app.get("/devices")
-def list_devices():
-    return DEVICES
+def list_devices(home: str | None = None):
+    return devices_of(home)
 
 
 @app.get("/devices/{device_id}")
-def read_device(device_id: str):
-    return {"device_id": device_id, **get_device(device_id)}
+def read_device(device_id: str, home: str | None = None):
+    return {"device_id": device_id, **get_device(device_id, home)}
 
 
 @app.post("/devices/{device_id}/telemetry")
-def report_telemetry(device_id: str, reading: dict[str, Any]):
+def report_telemetry(device_id: str, reading: dict[str, Any], home: str | None = None):
     """State reported by the device itself: a sensor reading, or a change made
     by hand (a key in the lock, the wall switch). It is not a user request."""
-    device = get_device(device_id)
+    device = get_device(device_id, home)
     state = device["state"]
     unknown = sorted(set(reading) - set(state))
     if unknown or not reading:
@@ -107,7 +119,7 @@ def report_telemetry(device_id: str, reading: dict[str, Any]):
 
 
 @app.post("/devices/{device_id}/actions")
-def run_action(device_id: str, req: ActionRequest):
-    device = get_device(device_id)
+def run_action(device_id: str, req: ActionRequest, home: str | None = None):
+    device = get_device(device_id, home)
     apply_action(device, req.action, req.payload or {})
     return {"device_id": device_id, **device}

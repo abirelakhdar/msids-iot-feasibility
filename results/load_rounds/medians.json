@@ -1,0 +1,1028 @@
+[
+ {
+  "detector": "svm",
+  "copies": 1,
+  "rate": 25,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 24.6,
+   "low": 24.6,
+   "high": 24.6
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "latency_median_ms": {
+   "median": 33.8,
+   "low": 33.7,
+   "high": 33.8
+  },
+  "latency_p95_ms": {
+   "median": 76.7,
+   "low": 76.5,
+   "high": 77.3
+  },
+  "latency_p99_ms": {
+   "median": 86.6,
+   "low": 85.7,
+   "high": 87.8
+  },
+  "cpu_idms": {
+   "median": 10.4,
+   "low": 10.3,
+   "high": 10.5
+  },
+  "cpu_gateway": {
+   "median": 27.1,
+   "low": 27.0,
+   "high": 27.3
+  },
+  "cpu_sgms": {
+   "median": 20.5,
+   "low": 20.1,
+   "high": 20.6
+  },
+  "cpu_dcms": {
+   "median": 5.6,
+   "low": 5.6,
+   "high": 5.9
+  },
+  "cpu_umms": {
+   "median": 3.3,
+   "low": 3.2,
+   "high": 3.5
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 1,
+  "rate": 50,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 49.2,
+   "low": 49.1,
+   "high": 49.2
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0007
+  },
+  "latency_median_ms": {
+   "median": 40.7,
+   "low": 38.9,
+   "high": 44.0
+  },
+  "latency_p95_ms": {
+   "median": 85.2,
+   "low": 83.8,
+   "high": 92.6
+  },
+  "latency_p99_ms": {
+   "median": 98.0,
+   "low": 95.6,
+   "high": 120.6
+  },
+  "cpu_idms": {
+   "median": 26.3,
+   "low": 24.9,
+   "high": 28.9
+  },
+  "cpu_gateway": {
+   "median": 63.1,
+   "low": 61.5,
+   "high": 71.2
+  },
+  "cpu_sgms": {
+   "median": 52.4,
+   "low": 50.0,
+   "high": 59.9
+  },
+  "cpu_dcms": {
+   "median": 13.5,
+   "low": 12.7,
+   "high": 14.2
+  },
+  "cpu_umms": {
+   "median": 7.6,
+   "low": 7.0,
+   "high": 7.7
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 1,
+  "rate": 100,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 100.8,
+   "low": 54.2,
+   "high": 100.8
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.4623
+  },
+  "latency_median_ms": {
+   "median": 100.9,
+   "low": 86.1,
+   "high": 104.7
+  },
+  "latency_p95_ms": {
+   "median": 605.6,
+   "low": 255.3,
+   "high": 2088.2
+  },
+  "latency_p99_ms": {
+   "median": 742.1,
+   "low": 487.2,
+   "high": 3525.0
+  },
+  "cpu_idms": {
+   "median": 77.6,
+   "low": 72.4,
+   "high": 86.0
+  },
+  "cpu_gateway": {
+   "median": 165.7,
+   "low": 161.6,
+   "high": 236.0
+  },
+  "cpu_sgms": {
+   "median": 102.5,
+   "low": 85.9,
+   "high": 102.8
+  },
+  "cpu_dcms": {
+   "median": 32.9,
+   "low": 28.8,
+   "high": 45.5
+  },
+  "cpu_umms": {
+   "median": 19.7,
+   "low": 18.8,
+   "high": 34.8
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 1,
+  "rate": 150,
+  "runs": 2,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 0.3,
+   "low": 0.3,
+   "high": 0.3
+  },
+  "errors_share": {
+   "median": 1.0,
+   "low": 0.9982,
+   "high": 0.9982
+  },
+  "latency_median_ms": {
+   "median": 5365.6,
+   "low": 4367.5,
+   "high": 6363.6
+  },
+  "latency_p95_ms": {
+   "median": 6772.2,
+   "low": 6548.7,
+   "high": 6995.7
+  },
+  "latency_p99_ms": {
+   "median": 6772.2,
+   "low": 6548.7,
+   "high": 6995.7
+  },
+  "cpu_idms": {
+   "median": 101.3,
+   "low": 100.8,
+   "high": 101.8
+  },
+  "cpu_gateway": {
+   "median": 313.5,
+   "low": 310.7,
+   "high": 316.4
+  },
+  "cpu_sgms": {
+   "median": 28.8,
+   "low": 11.2,
+   "high": 46.3
+  },
+  "cpu_dcms": {
+   "median": 52.0,
+   "low": 51.9,
+   "high": 52.0
+  },
+  "cpu_umms": {
+   "median": 57.3,
+   "low": 57.3,
+   "high": 57.4
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 2,
+  "rate": 25,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 24.6,
+   "low": 24.6,
+   "high": 24.6
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "latency_median_ms": {
+   "median": 33.8,
+   "low": 33.3,
+   "high": 34.9
+  },
+  "latency_p95_ms": {
+   "median": 75.3,
+   "low": 73.7,
+   "high": 76.0
+  },
+  "latency_p99_ms": {
+   "median": 84.0,
+   "low": 82.3,
+   "high": 87.2
+  },
+  "cpu_idms": {
+   "median": 11.1,
+   "low": 10.3,
+   "high": 11.2
+  },
+  "cpu_gateway": {
+   "median": 28.4,
+   "low": 25.3,
+   "high": 28.5
+  },
+  "cpu_sgms": {
+   "median": 21.2,
+   "low": 21.0,
+   "high": 21.9
+  },
+  "cpu_dcms": {
+   "median": 5.8,
+   "low": 5.7,
+   "high": 6.0
+  },
+  "cpu_umms": {
+   "median": 3.5,
+   "low": 3.2,
+   "high": 3.6
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 2,
+  "rate": 50,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 49.2,
+   "low": 49.2,
+   "high": 49.2
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "latency_median_ms": {
+   "median": 40.8,
+   "low": 39.7,
+   "high": 44.3
+  },
+  "latency_p95_ms": {
+   "median": 87.4,
+   "low": 84.9,
+   "high": 95.5
+  },
+  "latency_p99_ms": {
+   "median": 104.0,
+   "low": 94.4,
+   "high": 119.0
+  },
+  "cpu_idms": {
+   "median": 25.9,
+   "low": 23.4,
+   "high": 29.2
+  },
+  "cpu_gateway": {
+   "median": 66.5,
+   "low": 58.5,
+   "high": 73.8
+  },
+  "cpu_sgms": {
+   "median": 55.5,
+   "low": 49.2,
+   "high": 61.6
+  },
+  "cpu_dcms": {
+   "median": 13.7,
+   "low": 11.1,
+   "high": 14.9
+  },
+  "cpu_umms": {
+   "median": 8.1,
+   "low": 7.1,
+   "high": 9.0
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 2,
+  "rate": 100,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 100.8,
+   "low": 100.8,
+   "high": 100.8
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "latency_median_ms": {
+   "median": 68.1,
+   "low": 62.6,
+   "high": 86.2
+  },
+  "latency_p95_ms": {
+   "median": 127.0,
+   "low": 112.6,
+   "high": 279.5
+  },
+  "latency_p99_ms": {
+   "median": 165.9,
+   "low": 152.5,
+   "high": 420.7
+  },
+  "cpu_idms": {
+   "median": 63.3,
+   "low": 58.9,
+   "high": 79.1
+  },
+  "cpu_gateway": {
+   "median": 151.4,
+   "low": 140.8,
+   "high": 191.2
+  },
+  "cpu_sgms": {
+   "median": 99.6,
+   "low": 98.2,
+   "high": 102.4
+  },
+  "cpu_dcms": {
+   "median": 27.6,
+   "low": 27.1,
+   "high": 36.6
+  },
+  "cpu_umms": {
+   "median": 17.7,
+   "low": 16.4,
+   "high": 22.6
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 2,
+  "rate": 150,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 148.0,
+   "low": 132.9,
+   "high": 148.0
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.1018
+  },
+  "latency_median_ms": {
+   "median": 8042.4,
+   "low": 103.2,
+   "high": 8954.4
+  },
+  "latency_p95_ms": {
+   "median": 14253.8,
+   "low": 244.6,
+   "high": 16955.5
+  },
+  "latency_p99_ms": {
+   "median": 14803.1,
+   "low": 345.0,
+   "high": 18205.9
+  },
+  "cpu_idms": {
+   "median": 114.4,
+   "low": 104.8,
+   "high": 117.8
+  },
+  "cpu_gateway": {
+   "median": 325.8,
+   "low": 254.4,
+   "high": 335.2
+  },
+  "cpu_sgms": {
+   "median": 46.1,
+   "low": 43.3,
+   "high": 95.7
+  },
+  "cpu_dcms": {
+   "median": 76.7,
+   "low": 46.2,
+   "high": 77.8
+  },
+  "cpu_umms": {
+   "median": 46.5,
+   "low": 29.2,
+   "high": 46.7
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 2,
+  "rate": 200,
+  "runs": 1,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 144.7,
+   "low": 144.7,
+   "high": 144.7
+  },
+  "errors_share": {
+   "median": 0.3,
+   "low": 0.2664,
+   "high": 0.2664
+  },
+  "latency_median_ms": {
+   "median": 13105.8,
+   "low": 13105.8,
+   "high": 13105.8
+  },
+  "latency_p95_ms": {
+   "median": 21460.5,
+   "low": 21460.5,
+   "high": 21460.5
+  },
+  "latency_p99_ms": {
+   "median": 23340.7,
+   "low": 23340.7,
+   "high": 23340.7
+  },
+  "cpu_idms": {
+   "median": 122.9,
+   "low": 122.9,
+   "high": 122.9
+  },
+  "cpu_gateway": {
+   "median": 331.5,
+   "low": 331.5,
+   "high": 331.5
+  },
+  "cpu_sgms": {
+   "median": 42.8,
+   "low": 42.8,
+   "high": 42.8
+  },
+  "cpu_dcms": {
+   "median": 79.7,
+   "low": 79.7,
+   "high": 79.7
+  },
+  "cpu_umms": {
+   "median": 48.7,
+   "low": 48.7,
+   "high": 48.7
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 3,
+  "rate": 25,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 24.6,
+   "low": 24.6,
+   "high": 24.6
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "latency_median_ms": {
+   "median": 33.6,
+   "low": 32.6,
+   "high": 34.5
+  },
+  "latency_p95_ms": {
+   "median": 75.9,
+   "low": 75.3,
+   "high": 75.9
+  },
+  "latency_p99_ms": {
+   "median": 89.8,
+   "low": 87.0,
+   "high": 93.2
+  },
+  "cpu_idms": {
+   "median": 10.6,
+   "low": 10.2,
+   "high": 10.6
+  },
+  "cpu_gateway": {
+   "median": 27.3,
+   "low": 25.6,
+   "high": 28.2
+  },
+  "cpu_sgms": {
+   "median": 20.6,
+   "low": 20.1,
+   "high": 21.6
+  },
+  "cpu_dcms": {
+   "median": 5.7,
+   "low": 5.6,
+   "high": 6.0
+  },
+  "cpu_umms": {
+   "median": 3.5,
+   "low": 3.4,
+   "high": 3.5
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 3,
+  "rate": 50,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 49.2,
+   "low": 49.2,
+   "high": 49.2
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "latency_median_ms": {
+   "median": 38.6,
+   "low": 37.7,
+   "high": 39.4
+  },
+  "latency_p95_ms": {
+   "median": 82.7,
+   "low": 81.7,
+   "high": 83.5
+  },
+  "latency_p99_ms": {
+   "median": 97.0,
+   "low": 90.0,
+   "high": 97.3
+  },
+  "cpu_idms": {
+   "median": 24.0,
+   "low": 21.8,
+   "high": 24.3
+  },
+  "cpu_gateway": {
+   "median": 61.6,
+   "low": 56.2,
+   "high": 62.6
+  },
+  "cpu_sgms": {
+   "median": 51.5,
+   "low": 46.2,
+   "high": 52.6
+  },
+  "cpu_dcms": {
+   "median": 12.5,
+   "low": 11.4,
+   "high": 12.6
+  },
+  "cpu_umms": {
+   "median": 7.3,
+   "low": 6.7,
+   "high": 7.6
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 3,
+  "rate": 100,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 100.8,
+   "low": 100.8,
+   "high": 100.8
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0003
+  },
+  "latency_median_ms": {
+   "median": 65.6,
+   "low": 65.5,
+   "high": 66.7
+  },
+  "latency_p95_ms": {
+   "median": 131.5,
+   "low": 120.5,
+   "high": 133.3
+  },
+  "latency_p99_ms": {
+   "median": 204.5,
+   "low": 164.2,
+   "high": 215.9
+  },
+  "cpu_idms": {
+   "median": 62.7,
+   "low": 61.8,
+   "high": 63.2
+  },
+  "cpu_gateway": {
+   "median": 154.3,
+   "low": 151.4,
+   "high": 155.4
+  },
+  "cpu_sgms": {
+   "median": 97.4,
+   "low": 97.3,
+   "high": 98.1
+  },
+  "cpu_dcms": {
+   "median": 29.1,
+   "low": 28.7,
+   "high": 29.2
+  },
+  "cpu_umms": {
+   "median": 17.9,
+   "low": 17.9,
+   "high": 18.1
+  }
+ },
+ {
+  "detector": "svm",
+  "copies": 3,
+  "rate": 150,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 148.0,
+   "low": 140.2,
+   "high": 148.0
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0525
+  },
+  "latency_median_ms": {
+   "median": 7582.9,
+   "low": 383.4,
+   "high": 9956.6
+  },
+  "latency_p95_ms": {
+   "median": 14230.1,
+   "low": 5583.2,
+   "high": 16070.8
+  },
+  "latency_p99_ms": {
+   "median": 14864.2,
+   "low": 6109.9,
+   "high": 16673.1
+  },
+  "cpu_idms": {
+   "median": 114.4,
+   "low": 103.3,
+   "high": 116.4
+  },
+  "cpu_gateway": {
+   "median": 322.2,
+   "low": 288.6,
+   "high": 339.6
+  },
+  "cpu_sgms": {
+   "median": 52.3,
+   "low": 48.7,
+   "high": 72.4
+  },
+  "cpu_dcms": {
+   "median": 72.9,
+   "low": 58.9,
+   "high": 78.7
+  },
+  "cpu_umms": {
+   "median": 45.9,
+   "low": 37.4,
+   "high": 47.0
+  }
+ },
+ {
+  "detector": "none",
+  "copies": 1,
+  "rate": 25,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 24.6,
+   "low": 24.6,
+   "high": 24.6
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "latency_median_ms": {
+   "median": 31.0,
+   "low": 30.1,
+   "high": 31.4
+  },
+  "latency_p95_ms": {
+   "median": 71.2,
+   "low": 70.7,
+   "high": 71.4
+  },
+  "latency_p99_ms": {
+   "median": 78.5,
+   "low": 77.3,
+   "high": 79.0
+  },
+  "cpu_idms": {
+   "median": 4.0,
+   "low": 3.7,
+   "high": 4.1
+  },
+  "cpu_gateway": {
+   "median": 24.4,
+   "low": 24.3,
+   "high": 26.7
+  },
+  "cpu_sgms": {
+   "median": 20.1,
+   "low": 19.9,
+   "high": 20.8
+  },
+  "cpu_dcms": {
+   "median": 5.9,
+   "low": 5.5,
+   "high": 6.0
+  },
+  "cpu_umms": {
+   "median": 3.4,
+   "low": 3.4,
+   "high": 3.4
+  }
+ },
+ {
+  "detector": "none",
+  "copies": 1,
+  "rate": 50,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 49.2,
+   "low": 49.2,
+   "high": 49.2
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "latency_median_ms": {
+   "median": 33.9,
+   "low": 32.8,
+   "high": 36.6
+  },
+  "latency_p95_ms": {
+   "median": 78.3,
+   "low": 76.1,
+   "high": 82.1
+  },
+  "latency_p99_ms": {
+   "median": 89.0,
+   "low": 86.3,
+   "high": 95.2
+  },
+  "cpu_idms": {
+   "median": 8.7,
+   "low": 8.3,
+   "high": 9.4
+  },
+  "cpu_gateway": {
+   "median": 57.1,
+   "low": 56.8,
+   "high": 57.7
+  },
+  "cpu_sgms": {
+   "median": 50.0,
+   "low": 48.7,
+   "high": 53.5
+  },
+  "cpu_dcms": {
+   "median": 11.1,
+   "low": 11.0,
+   "high": 12.9
+  },
+  "cpu_umms": {
+   "median": 7.2,
+   "low": 6.9,
+   "high": 7.7
+  }
+ },
+ {
+  "detector": "none",
+  "copies": 1,
+  "rate": 100,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 100.8,
+   "low": 100.8,
+   "high": 100.8
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "latency_median_ms": {
+   "median": 48.9,
+   "low": 48.6,
+   "high": 58.6
+  },
+  "latency_p95_ms": {
+   "median": 108.1,
+   "low": 95.8,
+   "high": 128.0
+  },
+  "latency_p99_ms": {
+   "median": 227.9,
+   "low": 119.9,
+   "high": 228.7
+  },
+  "cpu_idms": {
+   "median": 19.0,
+   "low": 19.0,
+   "high": 19.2
+  },
+  "cpu_gateway": {
+   "median": 129.0,
+   "low": 121.2,
+   "high": 130.2
+  },
+  "cpu_sgms": {
+   "median": 101.6,
+   "low": 101.0,
+   "high": 102.3
+  },
+  "cpu_dcms": {
+   "median": 25.9,
+   "low": 25.8,
+   "high": 27.3
+  },
+  "cpu_umms": {
+   "median": 15.2,
+   "low": 14.6,
+   "high": 16.3
+  }
+ },
+ {
+  "detector": "none",
+  "copies": 1,
+  "rate": 150,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 148.0,
+   "low": 148.0,
+   "high": 148.0
+  },
+  "errors_share": {
+   "median": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "latency_median_ms": {
+   "median": 89.3,
+   "low": 70.9,
+   "high": 99.3
+  },
+  "latency_p95_ms": {
+   "median": 184.4,
+   "low": 119.1,
+   "high": 290.6
+  },
+  "latency_p99_ms": {
+   "median": 305.5,
+   "low": 150.0,
+   "high": 412.4
+  },
+  "cpu_idms": {
+   "median": 37.6,
+   "low": 32.2,
+   "high": 38.6
+  },
+  "cpu_gateway": {
+   "median": 252.1,
+   "low": 211.8,
+   "high": 253.7
+  },
+  "cpu_sgms": {
+   "median": 103.2,
+   "low": 97.9,
+   "high": 103.3
+  },
+  "cpu_dcms": {
+   "median": 48.2,
+   "low": 42.2,
+   "high": 49.9
+  },
+  "cpu_umms": {
+   "median": 29.9,
+   "low": 25.6,
+   "high": 30.3
+  }
+ },
+ {
+  "detector": "none",
+  "copies": 1,
+  "rate": 200,
+  "runs": 3,
+  "slowed": 0,
+  "answered_per_s": {
+   "median": 139.8,
+   "low": 137.7,
+   "high": 140.2
+  },
+  "errors_share": {
+   "median": 0.3,
+   "low": 0.2889,
+   "high": 0.3019
+  },
+  "latency_median_ms": {
+   "median": 14443.6,
+   "low": 14438.4,
+   "high": 14948.2
+  },
+  "latency_p95_ms": {
+   "median": 22963.1,
+   "low": 22351.3,
+   "high": 23273.2
+  },
+  "latency_p99_ms": {
+   "median": 24236.5,
+   "low": 23287.8,
+   "high": 24284.4
+  },
+  "cpu_idms": {
+   "median": 51.2,
+   "low": 45.7,
+   "high": 52.6
+  },
+  "cpu_gateway": {
+   "median": 360.5,
+   "low": 334.7,
+   "high": 361.6
+  },
+  "cpu_sgms": {
+   "median": 66.0,
+   "low": 62.7,
+   "high": 67.9
+  },
+  "cpu_dcms": {
+   "median": 79.0,
+   "low": 78.5,
+   "high": 80.2
+  },
+  "cpu_umms": {
+   "median": 47.3,
+   "low": 43.3,
+   "high": 50.0
+  }
+ }
+]

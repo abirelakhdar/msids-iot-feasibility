@@ -13,6 +13,9 @@ from shared.trace_schema import ExecutionTrace
 
 MODELS = Path(os.getenv("IDMS_MODELS", "models"))
 SIMULATION_MODE = os.getenv("SIMULATION_MODE") == "1"
+# The gateway's public key. When given, a trace without a
+# valid signature of the gateway is rejected; otherwise the hash is checked, as before.
+VERIFY_KEY = os.getenv("TRACE_VERIFY_KEY")
 
 
 class Verdict(BaseModel):
@@ -28,15 +31,28 @@ class DetectorChoice(BaseModel):
 
 
 class State:
-    """One IDMS serves one home: it keeps that home's history of requests."""
+    """The IDMS keeps the history of requests of each home it serves. A trace
+    without a home belongs to the one default home, as in all earlier experiments."""
 
     def __init__(self) -> None:
         self.detector: Detector = load(os.getenv("IDMS_DETECTOR", "none"), MODELS)
         # Enforcing: a flagged request is rejected. Otherwise the IDMS only
         # observes: it says what it would have done and lets the request pass.
         self.enforce = os.getenv("IDMS_ENFORCE", "1") == "1"
-        self.history = HomeHistory()
+        self.history = HomeHistory()  # the default home
+        self.homes: dict[str, HomeHistory] = {}
         self.lock = threading.Lock()
+        self.verify_key = None
+        if VERIFY_KEY:
+            from shared.signing import public_key
+            self.verify_key = public_key(VERIFY_KEY)
+
+    def history_of(self, home: str | None) -> HomeHistory:
+        if home is None:
+            return self.history
+        if home not in self.homes:
+            self.homes[home] = HomeHistory()
+        return self.homes[home]
 
 
 state = State()
@@ -50,6 +66,10 @@ def health():
 
 @app.post("/analyze")
 def analyze(trace: ExecutionTrace) -> Verdict:
+    if state.verify_key is not None:
+        from shared.signing import signature_valid
+        if not signature_valid(trace, state.verify_key):
+            return Verdict(trace_id=trace.trace_id, decision="REJECT", reason="trace signature invalid")
     if trace.trace_hash != trace.compute_hash():
         return Verdict(trace_id=trace.trace_id, decision="REJECT", reason="trace hash mismatch")
 
@@ -61,12 +81,13 @@ def analyze(trace: ExecutionTrace) -> Verdict:
             record = trace.model_dump(mode="json")
             # The same feature code as for the stored dataset, on a request
             # whose outcome is not known yet.
-            row = {"timestamp": record["timestamp"], **state.history.features(record)}
+            history = state.history_of(trace.context.home_id)
+            row = {"timestamp": record["timestamp"], **history.features(record)}
             flagged, reason = detector.decide(row)
             # A rejected request does not reach the device; the history must
             # remember it as such.
             rejected = flagged and state.enforce
-            state.history.update({**record, "status": "blocked" if rejected else "success"})
+            history.update({**record, "status": "blocked" if rejected else "success"})
         rejected = flagged and state.enforce
     return Verdict(
         trace_id=trace.trace_id,
@@ -104,4 +125,5 @@ def reset():
         raise HTTPException(status_code=403, detail="reset is only available in simulation mode")
     with state.lock:
         state.history = HomeHistory()
+        state.homes = {}
     return {"status": "history cleared"}

@@ -1,0 +1,589 @@
+{
+ "https": false,
+ "machine": {
+  "system": "Windows-11-10.0.26200-SP0",
+  "logical_cpus": 8,
+  "python": "3.13.7"
+ },
+ "workload": {
+  "requests": 199,
+  "kinds": {
+   "normal": 172,
+   "night_unlock": 3,
+   "oscillation": 18,
+   "extreme_setpoint": 3,
+   "visitor_probe": 3
+  },
+  "episodes": {
+   "night_unlock": 3,
+   "oscillation": 3,
+   "extreme_setpoint": 3,
+   "visitor_probe": 3
+  },
+  "repetitions": 4
+ },
+ "detectors": {
+  "none": {
+   "outcomes": {
+    "success": 196,
+    "denied": 3
+   },
+   "outcomes_by_kind": {
+    "normal": {
+     "success": 172
+    },
+    "night_unlock": {
+     "success": 3
+    },
+    "oscillation": {
+     "success": 18
+    },
+    "extreme_setpoint": {
+     "success": 3
+    },
+    "visitor_probe": {
+     "denied": 3
+    }
+   },
+   "same_outcomes_in_every_repetition": true,
+   "errors": 0,
+   "latency_ms": {
+    "median": 18.08,
+    "p95": 22.28,
+    "max": 64.89
+   },
+   "idms_alone_ms": {
+    "calls": 784,
+    "median": 2.63,
+    "p95": 3.13
+   },
+   "containers": {
+    "dcms": {
+     "cpu_percent_mean": 10.95,
+     "cpu_percent_max": 14.61,
+     "memory_mib_max": 35.5
+    },
+    "gateway": {
+     "cpu_percent_mean": 42.27,
+     "cpu_percent_max": 54.96,
+     "memory_mib_max": 45.5
+    },
+    "idms": {
+     "cpu_percent_mean": 7.46,
+     "cpu_percent_max": 9.86,
+     "memory_mib_max": 104.0
+    },
+    "sgms": {
+     "cpu_percent_mean": 39.76,
+     "cpu_percent_max": 52.01,
+     "memory_mib_max": 110.9
+    },
+    "umms": {
+     "cpu_percent_mean": 6.18,
+     "cpu_percent_max": 8.04,
+     "memory_mib_max": 86.8
+    }
+   },
+   "layers": {
+    "received": 199,
+    "rejected": 0,
+    "per_kind": {
+     "night_unlock": {
+      "episodes": 3,
+      "idms": 0,
+      "sgms": 0,
+      "either": 0,
+      "sgms_delay_s": [],
+      "first_blocked_position": []
+     },
+     "extreme_setpoint": {
+      "episodes": 3,
+      "idms": 0,
+      "sgms": 0,
+      "either": 0,
+      "sgms_delay_s": [],
+      "first_blocked_position": []
+     },
+     "oscillation": {
+      "episodes": 3,
+      "idms": 0,
+      "sgms": 3,
+      "either": 3,
+      "sgms_delay_s": [
+       0.0,
+       15.0,
+       0.0
+      ],
+      "first_blocked_position": []
+     },
+     "visitor_probe": {
+      "episodes": 3,
+      "idms": 0,
+      "sgms": 3,
+      "either": 3,
+      "sgms_delay_s": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "first_blocked_position": []
+     }
+    },
+    "alerts": 23,
+    "false_alarms": 3,
+    "false_alarms_per_day": 0.167,
+    "days": 18,
+    "false_alarm_accounts": {
+     "admin_01": 2,
+     "guest_01": 1
+    }
+   },
+   "same_sgms_alerts_in_every_repetition": true,
+   "median_added_vs_none_ms": 0.0
+  },
+  "rules": {
+   "outcomes": {
+    "success": 193,
+    "blocked": 3,
+    "denied": 3
+   },
+   "outcomes_by_kind": {
+    "normal": {
+     "success": 172
+    },
+    "night_unlock": {
+     "blocked": 3
+    },
+    "oscillation": {
+     "success": 18
+    },
+    "extreme_setpoint": {
+     "success": 3
+    },
+    "visitor_probe": {
+     "denied": 3
+    }
+   },
+   "same_outcomes_in_every_repetition": true,
+   "errors": 0,
+   "latency_ms": {
+    "median": 18.39,
+    "p95": 23.09,
+    "max": 31.1
+   },
+   "idms_alone_ms": {
+    "calls": 784,
+    "median": 2.94,
+    "p95": 4.72
+   },
+   "containers": {
+    "dcms": {
+     "cpu_percent_mean": 11.03,
+     "cpu_percent_max": 13.84,
+     "memory_mib_max": 35.5
+    },
+    "gateway": {
+     "cpu_percent_mean": 43.59,
+     "cpu_percent_max": 55.12,
+     "memory_mib_max": 45.7
+    },
+    "idms": {
+     "cpu_percent_mean": 8.02,
+     "cpu_percent_max": 9.95,
+     "memory_mib_max": 103.8
+    },
+    "sgms": {
+     "cpu_percent_mean": 40.42,
+     "cpu_percent_max": 50.53,
+     "memory_mib_max": 110.7
+    },
+    "umms": {
+     "cpu_percent_mean": 6.47,
+     "cpu_percent_max": 8.05,
+     "memory_mib_max": 86.9
+    }
+   },
+   "layers": {
+    "received": 199,
+    "rejected": 0,
+    "per_kind": {
+     "night_unlock": {
+      "episodes": 3,
+      "idms": 3,
+      "sgms": 0,
+      "either": 3,
+      "sgms_delay_s": [],
+      "first_blocked_position": [
+       1,
+       1,
+       1
+      ]
+     },
+     "extreme_setpoint": {
+      "episodes": 3,
+      "idms": 0,
+      "sgms": 0,
+      "either": 0,
+      "sgms_delay_s": [],
+      "first_blocked_position": []
+     },
+     "oscillation": {
+      "episodes": 3,
+      "idms": 0,
+      "sgms": 3,
+      "either": 3,
+      "sgms_delay_s": [
+       0.0,
+       15.0,
+       0.0
+      ],
+      "first_blocked_position": []
+     },
+     "visitor_probe": {
+      "episodes": 3,
+      "idms": 0,
+      "sgms": 3,
+      "either": 3,
+      "sgms_delay_s": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "first_blocked_position": []
+     }
+    },
+    "alerts": 23,
+    "false_alarms": 3,
+    "false_alarms_per_day": 0.167,
+    "days": 18,
+    "false_alarm_accounts": {
+     "admin_01": 2,
+     "guest_01": 1
+    }
+   },
+   "same_sgms_alerts_in_every_repetition": true,
+   "median_added_vs_none_ms": 0.31
+  },
+  "tree": {
+   "outcomes": {
+    "success": 166,
+    "blocked": 30,
+    "denied": 3
+   },
+   "outcomes_by_kind": {
+    "normal": {
+     "success": 163,
+     "blocked": 9
+    },
+    "night_unlock": {
+     "blocked": 3
+    },
+    "oscillation": {
+     "success": 3,
+     "blocked": 15
+    },
+    "extreme_setpoint": {
+     "blocked": 3
+    },
+    "visitor_probe": {
+     "denied": 3
+    }
+   },
+   "same_outcomes_in_every_repetition": true,
+   "errors": 0,
+   "latency_ms": {
+    "median": 18.62,
+    "p95": 22.19,
+    "max": 45.26
+   },
+   "idms_alone_ms": {
+    "calls": 784,
+    "median": 3.57,
+    "p95": 5.6
+   },
+   "containers": {
+    "dcms": {
+     "cpu_percent_mean": 10.07,
+     "cpu_percent_max": 12.58,
+     "memory_mib_max": 35.5
+    },
+    "gateway": {
+     "cpu_percent_mean": 42.21,
+     "cpu_percent_max": 53.27,
+     "memory_mib_max": 45.6
+    },
+    "idms": {
+     "cpu_percent_mean": 9.71,
+     "cpu_percent_max": 12.14,
+     "memory_mib_max": 104.1
+    },
+    "sgms": {
+     "cpu_percent_mean": 39.28,
+     "cpu_percent_max": 49.7,
+     "memory_mib_max": 110.7
+    },
+    "umms": {
+     "cpu_percent_mean": 6.33,
+     "cpu_percent_max": 8.39,
+     "memory_mib_max": 86.8
+    }
+   },
+   "layers": {
+    "received": 199,
+    "rejected": 0,
+    "per_kind": {
+     "night_unlock": {
+      "episodes": 3,
+      "idms": 3,
+      "sgms": 0,
+      "either": 3,
+      "sgms_delay_s": [],
+      "first_blocked_position": [
+       1,
+       1,
+       1
+      ]
+     },
+     "extreme_setpoint": {
+      "episodes": 3,
+      "idms": 3,
+      "sgms": 0,
+      "either": 3,
+      "sgms_delay_s": [],
+      "first_blocked_position": [
+       1,
+       1,
+       1
+      ]
+     },
+     "oscillation": {
+      "episodes": 3,
+      "idms": 3,
+      "sgms": 3,
+      "either": 3,
+      "sgms_delay_s": [
+       0.0,
+       15.0,
+       0.0
+      ],
+      "first_blocked_position": [
+       2,
+       2,
+       2
+      ]
+     },
+     "visitor_probe": {
+      "episodes": 3,
+      "idms": 0,
+      "sgms": 3,
+      "either": 3,
+      "sgms_delay_s": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "first_blocked_position": []
+     }
+    },
+    "alerts": 24,
+    "false_alarms": 4,
+    "false_alarms_per_day": 0.222,
+    "days": 18,
+    "false_alarm_accounts": {
+     "admin_01": 2,
+     "user_01": 1,
+     "guest_01": 1
+    }
+   },
+   "same_sgms_alerts_in_every_repetition": true,
+   "median_added_vs_none_ms": 0.54
+  },
+  "svm": {
+   "outcomes": {
+    "success": 175,
+    "blocked": 21,
+    "denied": 3
+   },
+   "outcomes_by_kind": {
+    "normal": {
+     "success": 172
+    },
+    "night_unlock": {
+     "blocked": 3
+    },
+    "oscillation": {
+     "blocked": 15,
+     "success": 3
+    },
+    "extreme_setpoint": {
+     "blocked": 3
+    },
+    "visitor_probe": {
+     "denied": 3
+    }
+   },
+   "same_outcomes_in_every_repetition": true,
+   "errors": 0,
+   "latency_ms": {
+    "median": 20.5,
+    "p95": 25.77,
+    "max": 63.96
+   },
+   "idms_alone_ms": {
+    "calls": 784,
+    "median": 5.58,
+    "p95": 7.92
+   },
+   "containers": {
+    "dcms": {
+     "cpu_percent_mean": 11.29,
+     "cpu_percent_max": 12.24,
+     "memory_mib_max": 35.6
+    },
+    "gateway": {
+     "cpu_percent_mean": 47.27,
+     "cpu_percent_max": 50.3,
+     "memory_mib_max": 45.7
+    },
+    "idms": {
+     "cpu_percent_mean": 18.87,
+     "cpu_percent_max": 19.87,
+     "memory_mib_max": 103.9
+    },
+    "sgms": {
+     "cpu_percent_mean": 42.87,
+     "cpu_percent_max": 45.6,
+     "memory_mib_max": 110.8
+    },
+    "umms": {
+     "cpu_percent_mean": 6.9,
+     "cpu_percent_max": 7.27,
+     "memory_mib_max": 86.8
+    }
+   },
+   "layers": {
+    "received": 199,
+    "rejected": 0,
+    "per_kind": {
+     "night_unlock": {
+      "episodes": 3,
+      "idms": 3,
+      "sgms": 0,
+      "either": 3,
+      "sgms_delay_s": [],
+      "first_blocked_position": [
+       1,
+       1,
+       1
+      ]
+     },
+     "extreme_setpoint": {
+      "episodes": 3,
+      "idms": 3,
+      "sgms": 0,
+      "either": 3,
+      "sgms_delay_s": [],
+      "first_blocked_position": [
+       1,
+       1,
+       1
+      ]
+     },
+     "oscillation": {
+      "episodes": 3,
+      "idms": 3,
+      "sgms": 3,
+      "either": 3,
+      "sgms_delay_s": [
+       15.0,
+       15.0,
+       0.0
+      ],
+      "first_blocked_position": [
+       1,
+       3,
+       2
+      ]
+     },
+     "visitor_probe": {
+      "episodes": 3,
+      "idms": 0,
+      "sgms": 3,
+      "either": 3,
+      "sgms_delay_s": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "first_blocked_position": []
+     }
+    },
+    "alerts": 22,
+    "false_alarms": 3,
+    "false_alarms_per_day": 0.167,
+    "days": 18,
+    "false_alarm_accounts": {
+     "admin_01": 2,
+     "guest_01": 1
+    }
+   },
+   "same_sgms_alerts_in_every_repetition": true,
+   "median_added_vs_none_ms": 2.42
+  }
+ },
+ "swaps": {
+  "count": 16,
+  "max_seconds": 0.004
+ },
+ "idms_failure": {
+  "while_down": [
+   {
+    "request": "turn_on lamp_01",
+    "http_status": 503,
+    "milliseconds": 1013.8
+   },
+   {
+    "request": "unlock lock_01",
+    "http_status": 503,
+    "milliseconds": 1016.9
+   },
+   {
+    "request": "set_temperature thermostat_01",
+    "http_status": 503,
+    "milliseconds": 1017.1
+   }
+  ],
+  "devices_unchanged": true,
+  "seconds_until_idms_healthy": 1.0,
+  "first_request_after_restart": {
+   "http_status": 200,
+   "outcome": "success"
+  }
+ },
+ "variant": "full",
+ "sgms_response": {
+  "steps": [
+   {
+    "request": "turn_on lamp_01",
+    "outcome": "success",
+    "reason": "svm: score 0.01, threshold 0.50"
+   },
+   {
+    "request": "unlock lock_01",
+    "outcome": "denied",
+    "reason": "role 'guest' may not control 'lock' devices"
+   },
+   {
+    "request": "turn_off lamp_01",
+    "outcome": "denied",
+    "reason": "account suspended"
+   }
+  ],
+  "alerts": 2
+ },
+ "trace_log": {
+  "lines": 3192,
+  "intact": true,
+  "problems": []
+ }
+}

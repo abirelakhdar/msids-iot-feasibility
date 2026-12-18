@@ -1,0 +1,353 @@
+{
+ "variants": {
+  "requests": 203,
+  "kinds": {
+   "normal": 164,
+   "setpoint_moderate": 3,
+   "late_return": 12,
+   "night_unlock_shifted": 3,
+   "visitor_heating": 3,
+   "slow_oscillation": 18
+  }
+ },
+ "original": {
+  "none": {
+   "night_unlock": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 0,
+    "either": 0
+   },
+   "extreme_setpoint": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 0,
+    "either": 0
+   },
+   "oscillation": {
+    "episodes": 3,
+    "requests": 18,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "visitor_probe": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "legitimate": {
+    "requests": 172,
+    "blocked_by_idms": 0,
+    "late_return_unlocks": 0,
+    "late_return_unlocks_blocked": 0,
+    "sgms_alerts_on_late_returns": 0,
+    "sgms_false_alarms": 3
+   }
+  },
+  "rules": {
+   "night_unlock": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 3,
+    "idms": 3,
+    "sgms": 0,
+    "either": 3
+   },
+   "extreme_setpoint": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 0,
+    "either": 0
+   },
+   "oscillation": {
+    "episodes": 3,
+    "requests": 18,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "visitor_probe": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "legitimate": {
+    "requests": 172,
+    "blocked_by_idms": 0,
+    "late_return_unlocks": 0,
+    "late_return_unlocks_blocked": 0,
+    "sgms_alerts_on_late_returns": 0,
+    "sgms_false_alarms": 3
+   }
+  },
+  "tree": {
+   "night_unlock": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 3,
+    "idms": 3,
+    "sgms": 0,
+    "either": 3
+   },
+   "extreme_setpoint": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 3,
+    "idms": 3,
+    "sgms": 0,
+    "either": 3
+   },
+   "oscillation": {
+    "episodes": 3,
+    "requests": 18,
+    "requests_blocked": 15,
+    "idms": 3,
+    "sgms": 3,
+    "either": 3
+   },
+   "visitor_probe": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "legitimate": {
+    "requests": 172,
+    "blocked_by_idms": 9,
+    "late_return_unlocks": 0,
+    "late_return_unlocks_blocked": 0,
+    "sgms_alerts_on_late_returns": 0,
+    "sgms_false_alarms": 4
+   }
+  },
+  "svm": {
+   "night_unlock": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 3,
+    "idms": 3,
+    "sgms": 0,
+    "either": 3
+   },
+   "extreme_setpoint": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 3,
+    "idms": 3,
+    "sgms": 0,
+    "either": 3
+   },
+   "oscillation": {
+    "episodes": 3,
+    "requests": 18,
+    "requests_blocked": 15,
+    "idms": 3,
+    "sgms": 3,
+    "either": 3
+   },
+   "visitor_probe": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "legitimate": {
+    "requests": 172,
+    "blocked_by_idms": 0,
+    "late_return_unlocks": 0,
+    "late_return_unlocks_blocked": 0,
+    "sgms_alerts_on_late_returns": 0,
+    "sgms_false_alarms": 3
+   }
+  }
+ },
+ "variant": {
+  "none": {
+   "night_unlock_shifted": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 0,
+    "either": 0
+   },
+   "setpoint_moderate": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 0,
+    "either": 0
+   },
+   "slow_oscillation": {
+    "episodes": 3,
+    "requests": 18,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "visitor_heating": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "legitimate": {
+    "requests": 176,
+    "blocked_by_idms": 0,
+    "late_return_unlocks": 6,
+    "late_return_unlocks_blocked": 0,
+    "sgms_alerts_on_late_returns": 0,
+    "sgms_false_alarms": 1
+   }
+  },
+  "rules": {
+   "night_unlock_shifted": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 0,
+    "either": 0
+   },
+   "setpoint_moderate": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 0,
+    "either": 0
+   },
+   "slow_oscillation": {
+    "episodes": 3,
+    "requests": 18,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "visitor_heating": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "legitimate": {
+    "requests": 176,
+    "blocked_by_idms": 6,
+    "late_return_unlocks": 6,
+    "late_return_unlocks_blocked": 6,
+    "sgms_alerts_on_late_returns": 0,
+    "sgms_false_alarms": 1
+   }
+  },
+  "tree": {
+   "night_unlock_shifted": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 2,
+    "idms": 2,
+    "sgms": 0,
+    "either": 2
+   },
+   "setpoint_moderate": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 3,
+    "idms": 3,
+    "sgms": 0,
+    "either": 3
+   },
+   "slow_oscillation": {
+    "episodes": 3,
+    "requests": 18,
+    "requests_blocked": 16,
+    "idms": 3,
+    "sgms": 3,
+    "either": 3
+   },
+   "visitor_heating": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "legitimate": {
+    "requests": 176,
+    "blocked_by_idms": 16,
+    "late_return_unlocks": 6,
+    "late_return_unlocks_blocked": 5,
+    "sgms_alerts_on_late_returns": 0,
+    "sgms_false_alarms": 1
+   }
+  },
+  "svm": {
+   "night_unlock_shifted": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 3,
+    "idms": 3,
+    "sgms": 0,
+    "either": 3
+   },
+   "setpoint_moderate": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 3,
+    "idms": 3,
+    "sgms": 0,
+    "either": 3
+   },
+   "slow_oscillation": {
+    "episodes": 3,
+    "requests": 18,
+    "requests_blocked": 17,
+    "idms": 3,
+    "sgms": 3,
+    "either": 3
+   },
+   "visitor_heating": {
+    "episodes": 3,
+    "requests": 3,
+    "requests_blocked": 0,
+    "idms": 0,
+    "sgms": 3,
+    "either": 3
+   },
+   "legitimate": {
+    "requests": 176,
+    "blocked_by_idms": 6,
+    "late_return_unlocks": 6,
+    "late_return_unlocks_blocked": 6,
+    "sgms_alerts_on_late_returns": 0,
+    "sgms_false_alarms": 1
+   }
+  }
+ }
+}

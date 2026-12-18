@@ -1,0 +1,323 @@
+{
+ "https": true,
+ "machine": {
+  "system": "Windows-11-10.0.26200-SP0",
+  "logical_cpus": 8,
+  "python": "3.13.7"
+ },
+ "workload": {
+  "requests": 199,
+  "kinds": {
+   "normal": 172,
+   "night_unlock": 3,
+   "oscillation": 18,
+   "extreme_setpoint": 3,
+   "visitor_probe": 3
+  },
+  "episodes": {
+   "night_unlock": 3,
+   "oscillation": 3,
+   "extreme_setpoint": 3,
+   "visitor_probe": 3
+  },
+  "repetitions": 4
+ },
+ "detectors": {
+  "none": {
+   "outcomes": {
+    "success": 196,
+    "denied": 3
+   },
+   "outcomes_by_kind": {
+    "normal": {
+     "success": 172
+    },
+    "night_unlock": {
+     "success": 3
+    },
+    "oscillation": {
+     "success": 18
+    },
+    "extreme_setpoint": {
+     "success": 3
+    },
+    "visitor_probe": {
+     "denied": 3
+    }
+   },
+   "same_outcomes_in_every_repetition": true,
+   "errors": 0,
+   "latency_ms": {
+    "median": 17.15,
+    "p95": 22.51,
+    "max": 157.69
+   },
+   "idms_alone_ms": {
+    "calls": 784,
+    "median": 2.6,
+    "p95": 3.81
+   },
+   "containers": {
+    "dcms": {
+     "cpu_percent_mean": 10.35,
+     "cpu_percent_max": 14.84,
+     "memory_mib_max": 36.9
+    },
+    "gateway": {
+     "cpu_percent_mean": 33.57,
+     "cpu_percent_max": 47.37,
+     "memory_mib_max": 44.4
+    },
+    "idms": {
+     "cpu_percent_mean": 6.36,
+     "cpu_percent_max": 8.91,
+     "memory_mib_max": 102.9
+    },
+    "sgms": {
+     "cpu_percent_mean": 0.18,
+     "cpu_percent_max": 0.32,
+     "memory_mib_max": 109.5
+    },
+    "umms": {
+     "cpu_percent_mean": 6.09,
+     "cpu_percent_max": 8.88,
+     "memory_mib_max": 55.0
+    }
+   },
+   "layers": null,
+   "same_sgms_alerts_in_every_repetition": null,
+   "median_added_vs_none_ms": 0.0
+  },
+  "rules": {
+   "outcomes": {
+    "success": 193,
+    "blocked": 3,
+    "denied": 3
+   },
+   "outcomes_by_kind": {
+    "normal": {
+     "success": 172
+    },
+    "night_unlock": {
+     "blocked": 3
+    },
+    "oscillation": {
+     "success": 18
+    },
+    "extreme_setpoint": {
+     "success": 3
+    },
+    "visitor_probe": {
+     "denied": 3
+    }
+   },
+   "same_outcomes_in_every_repetition": true,
+   "errors": 0,
+   "latency_ms": {
+    "median": 17.12,
+    "p95": 22.33,
+    "max": 58.98
+   },
+   "idms_alone_ms": {
+    "calls": 784,
+    "median": 2.77,
+    "p95": 4.86
+   },
+   "containers": {
+    "dcms": {
+     "cpu_percent_mean": 10.15,
+     "cpu_percent_max": 14.6,
+     "memory_mib_max": 36.5
+    },
+    "gateway": {
+     "cpu_percent_mean": 32.96,
+     "cpu_percent_max": 47.63,
+     "memory_mib_max": 44.4
+    },
+    "idms": {
+     "cpu_percent_mean": 6.86,
+     "cpu_percent_max": 10.2,
+     "memory_mib_max": 103.2
+    },
+    "sgms": {
+     "cpu_percent_mean": 0.17,
+     "cpu_percent_max": 0.22,
+     "memory_mib_max": 109.5
+    },
+    "umms": {
+     "cpu_percent_mean": 5.99,
+     "cpu_percent_max": 8.58,
+     "memory_mib_max": 54.9
+    }
+   },
+   "layers": null,
+   "same_sgms_alerts_in_every_repetition": null,
+   "median_added_vs_none_ms": -0.03
+  },
+  "tree": {
+   "outcomes": {
+    "success": 166,
+    "blocked": 30,
+    "denied": 3
+   },
+   "outcomes_by_kind": {
+    "normal": {
+     "success": 163,
+     "blocked": 9
+    },
+    "night_unlock": {
+     "blocked": 3
+    },
+    "oscillation": {
+     "success": 3,
+     "blocked": 15
+    },
+    "extreme_setpoint": {
+     "blocked": 3
+    },
+    "visitor_probe": {
+     "denied": 3
+    }
+   },
+   "same_outcomes_in_every_repetition": true,
+   "errors": 0,
+   "latency_ms": {
+    "median": 17.86,
+    "p95": 28.13,
+    "max": 45.91
+   },
+   "idms_alone_ms": {
+    "calls": 784,
+    "median": 3.56,
+    "p95": 5.55
+   },
+   "containers": {
+    "dcms": {
+     "cpu_percent_mean": 9.43,
+     "cpu_percent_max": 14.97,
+     "memory_mib_max": 36.7
+    },
+    "gateway": {
+     "cpu_percent_mean": 32.99,
+     "cpu_percent_max": 50.72,
+     "memory_mib_max": 44.2
+    },
+    "idms": {
+     "cpu_percent_mean": 8.35,
+     "cpu_percent_max": 12.06,
+     "memory_mib_max": 103.3
+    },
+    "sgms": {
+     "cpu_percent_mean": 0.18,
+     "cpu_percent_max": 0.23,
+     "memory_mib_max": 109.5
+    },
+    "umms": {
+     "cpu_percent_mean": 5.92,
+     "cpu_percent_max": 8.69,
+     "memory_mib_max": 54.9
+    }
+   },
+   "layers": null,
+   "same_sgms_alerts_in_every_repetition": null,
+   "median_added_vs_none_ms": 0.71
+  },
+  "svm": {
+   "outcomes": {
+    "success": 175,
+    "blocked": 21,
+    "denied": 3
+   },
+   "outcomes_by_kind": {
+    "normal": {
+     "success": 172
+    },
+    "night_unlock": {
+     "blocked": 3
+    },
+    "oscillation": {
+     "blocked": 15,
+     "success": 3
+    },
+    "extreme_setpoint": {
+     "blocked": 3
+    },
+    "visitor_probe": {
+     "denied": 3
+    }
+   },
+   "same_outcomes_in_every_repetition": true,
+   "errors": 0,
+   "latency_ms": {
+    "median": 19.8,
+    "p95": 24.98,
+    "max": 59.84
+   },
+   "idms_alone_ms": {
+    "calls": 784,
+    "median": 5.62,
+    "p95": 8.63
+   },
+   "containers": {
+    "dcms": {
+     "cpu_percent_mean": 11.09,
+     "cpu_percent_max": 11.95,
+     "memory_mib_max": 36.5
+    },
+    "gateway": {
+     "cpu_percent_mean": 38.21,
+     "cpu_percent_max": 42.1,
+     "memory_mib_max": 44.5
+    },
+    "idms": {
+     "cpu_percent_mean": 18.1,
+     "cpu_percent_max": 19.76,
+     "memory_mib_max": 102.9
+    },
+    "sgms": {
+     "cpu_percent_mean": 0.14,
+     "cpu_percent_max": 0.17,
+     "memory_mib_max": 109.5
+    },
+    "umms": {
+     "cpu_percent_mean": 6.99,
+     "cpu_percent_max": 7.63,
+     "memory_mib_max": 55.0
+    }
+   },
+   "layers": null,
+   "same_sgms_alerts_in_every_repetition": null,
+   "median_added_vs_none_ms": 2.65
+  }
+ },
+ "swaps": {
+  "count": 16,
+  "max_seconds": 0.004
+ },
+ "idms_failure": {
+  "while_down": [
+   {
+    "request": "turn_on lamp_01",
+    "http_status": 503,
+    "milliseconds": 1018.1
+   },
+   {
+    "request": "unlock lock_01",
+    "http_status": 503,
+    "milliseconds": 1017.0
+   },
+   {
+    "request": "set_temperature thermostat_01",
+    "http_status": 503,
+    "milliseconds": 1016.3
+   }
+  ],
+  "devices_unchanged": true,
+  "seconds_until_idms_healthy": 1.0,
+  "first_request_after_restart": {
+   "http_status": 200,
+   "outcome": "success"
+  }
+ },
+ "variant": "plain"
+}

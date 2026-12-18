@@ -1,4 +1,4 @@
-# The IDMS with scikit-learn, so that it can load the trained detectors of
+# The IDMS and the SGMS with scikit-learn, so that it can load the trained detectors of
 # experiments/feasibility/models (mounted by docker-compose.feasibility.yml).
 # The other services keep the slim image of Dockerfile.
 FROM python:3.13-slim
@@ -13,3 +13,5 @@ COPY idms idms
 COPY features features
 COPY baselines baselines
 COPY detectors detectors
+# the SGMS loads its trained model with scikit-learn too
+COPY sgms sgms

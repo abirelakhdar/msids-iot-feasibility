@@ -3,3 +3,5 @@ uvicorn
 httpx
 pydantic>=2
 pytest
+cryptography
+PyJWT

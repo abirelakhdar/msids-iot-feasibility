@@ -1,0 +1,107 @@
+# Load-capacity and replication test of the architecture paper. Started and stopped by the test itself:
+#
+#     python -m experiments.feasibility.make_certs
+#     python -m experiments.feasibility.train
+#     python -m experiments.feasibility.train_sgms
+#     python -m experiments.feasibility.load
+#
+# The stack of the feasibility check over HTTPS, with signed traces, tokens and the
+# SGMS, and up to three copies of the IDMS. The gateway runs 4 worker processes,
+# as several stateless copies behind a load balancer would, each with its own
+# chained log; it sends each home to one IDMS copy (IDMS_URLS). The detector of
+# every copy is LOAD_DETECTOR. The gateway is published, and the SGMS, to count the
+# traces it has received.
+name: msids-load
+
+x-tls: &tls
+  - ./experiments/feasibility/tls/ca.pem:/certs/ca.pem:ro
+  - ./experiments/feasibility/tls/server.pem:/certs/server.pem:ro
+  - ./experiments/feasibility/tls/server.key:/certs/server.key:ro
+
+x-idms: &idms
+  build:
+    context: .
+    dockerfile: Dockerfile.idms-ml
+  command: uvicorn idms.main:app --host 0.0.0.0 --port 8001 --log-level warning --ssl-keyfile /certs/server.key --ssl-certfile /certs/server.pem
+  environment:
+    SIMULATION_MODE: "1"
+    IDMS_DETECTOR: ${LOAD_DETECTOR:-svm}
+    IDMS_MODELS: /app/feasibility_models
+    IDMS_ENFORCE: "1"
+    TRACE_VERIFY_KEY: /keys/trace_signing.pub
+  volumes:
+    - ./experiments/feasibility/models:/app/feasibility_models:ro
+    - ./experiments/feasibility/tls/ca.pem:/certs/ca.pem:ro
+    - ./experiments/feasibility/tls/server.pem:/certs/server.pem:ro
+    - ./experiments/feasibility/tls/server.key:/certs/server.key:ro
+    - ./experiments/feasibility/tls/trace_signing.pub:/keys/trace_signing.pub:ro
+
+services:
+  gateway:
+    build: .
+    command: uvicorn gateway.main:app --host 0.0.0.0 --port 8000 --workers 4 --log-level warning --ssl-keyfile /certs/server.key --ssl-certfile /certs/server.pem
+    ports:
+      - "127.0.0.1:8500:8000"
+    environment:
+      UMMS_URL: https://umms:8003
+      IDMS_URLS: ${IDMS_URLS:-https://idms:8001}
+      DCMS_URL: https://dcms:8002
+      # empty: the SGMS detached, to see what it costs the gateway
+      SGMS_URL: ${LOAD_SGMS_URL-https://sgms:8004}
+      SSL_CERT_FILE: /certs/ca.pem
+      TRACE_LOG: /tmp/load/traces-{pid}.jsonl
+      TRACE_SIGNING_KEY: /keys/trace_signing.key
+      TOKEN_VERIFY_KEY: /keys/token_signing.pub
+      SIMULATION_MODE: "1"
+      IDMS_TIMEOUT: "1"
+    volumes:
+      - ./experiments/feasibility/tls/ca.pem:/certs/ca.pem:ro
+      - ./experiments/feasibility/tls/server.pem:/certs/server.pem:ro
+      - ./experiments/feasibility/tls/server.key:/certs/server.key:ro
+      - ./experiments/feasibility/tls/trace_signing.key:/keys/trace_signing.key:ro
+      - ./experiments/feasibility/tls/token_signing.pub:/keys/token_signing.pub:ro
+
+  idms: *idms
+  idms2: *idms
+  idms3: *idms
+
+  dcms:
+    build: .
+    command: uvicorn dcms.main:app --host 0.0.0.0 --port 8002 --log-level warning --ssl-keyfile /certs/server.key --ssl-certfile /certs/server.pem
+    environment:
+      SIMULATION_MODE: "1"
+    volumes: *tls
+
+  umms:
+    build: .
+    command: uvicorn umms.main:app --host 0.0.0.0 --port 8003 --log-level warning --ssl-keyfile /certs/server.key --ssl-certfile /certs/server.pem
+    environment:
+      SIMULATION_MODE: "1"
+      UMMS_ACCOUNTS: /keys/accounts.json
+      UMMS_TOKEN_KEY: /keys/token_signing.key
+    volumes:
+      - ./experiments/feasibility/tls/ca.pem:/certs/ca.pem:ro
+      - ./experiments/feasibility/tls/server.pem:/certs/server.pem:ro
+      - ./experiments/feasibility/tls/server.key:/certs/server.key:ro
+      - ./experiments/feasibility/tls/accounts.json:/keys/accounts.json:ro
+      - ./experiments/feasibility/tls/token_signing.key:/keys/token_signing.key:ro
+
+  sgms:
+    build:
+      context: .
+      dockerfile: Dockerfile.idms-ml
+    command: uvicorn sgms.main:app --host 0.0.0.0 --port 8004 --log-level warning --ssl-keyfile /certs/server.key --ssl-certfile /certs/server.pem
+    ports:
+      - "127.0.0.1:8504:8004"
+    environment:
+      SIMULATION_MODE: "1"
+      SGMS_MODELS: /app/feasibility_models/sgms.pkl
+      TRACE_VERIFY_KEY: /keys/trace_signing.pub
+      UMMS_URL: https://umms:8003
+      SSL_CERT_FILE: /certs/ca.pem
+    volumes:
+      - ./experiments/feasibility/models:/app/feasibility_models:ro
+      - ./experiments/feasibility/tls/ca.pem:/certs/ca.pem:ro
+      - ./experiments/feasibility/tls/server.pem:/certs/server.pem:ro
+      - ./experiments/feasibility/tls/server.key:/certs/server.key:ro
+      - ./experiments/feasibility/tls/trace_signing.pub:/keys/trace_signing.pub:ro

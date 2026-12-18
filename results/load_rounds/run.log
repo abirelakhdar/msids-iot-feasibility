@@ -1,0 +1,133 @@
+reference speed check 0.124 s
+round 1: svm x1
+  speed check 1.071 (waited 0 s)
+svm 1 25 24.6 {'median': 33.8, 'p95': 76.7, 'p99': 86.6} {'200': 729, '403': 10} sgms 862
+  speed check 1.051 (waited 0 s)
+svm 1 50 49.2 {'median': 44.0, 'p95': 92.6, 'p99': 120.6} {'200': 1434, '403': 41} sgms 1733
+  speed check 1.024 (waited 240 s)
+svm 1 100 54.2 {'median': 104.7, 'p95': 2088.2, 'p99': 3525.0} {'200': 1614, '403': 12, '503': 1398} sgms 1763
+round 1: svm x2
+  speed check 1.009 (waited 0 s)
+svm 2 25 24.6 {'median': 33.3, 'p95': 73.7, 'p99': 82.3} {'200': 729, '403': 10} sgms 862
+  speed check 1.017 (waited 0 s)
+svm 2 50 49.2 {'median': 44.3, 'p95': 95.5, 'p99': 119.0} {'200': 1434, '403': 41} sgms 1733
+  speed check 0.972 (waited 60 s)
+svm 2 100 100.8 {'median': 62.6, 'p95': 112.6, 'p99': 152.5} {'200': 2987, '403': 37} sgms 2543
+  speed check 1.064 (waited 60 s)
+svm 2 150 148.0 {'median': 103.2, 'p95': 244.6, 'p99': 345.0} {'200': 4373, '403': 66} sgms 2150
+  speed check 1.015 (waited 60 s)
+svm 2 200 144.7 {'median': 13105.8, 'p95': 21460.5, 'p99': 23340.7} {'200': 4237, '403': 103, 'no answer': 1576} sgms 1232
+round 1: svm x3
+  speed check 1.023 (waited 0 s)
+svm 3 25 24.6 {'median': 33.6, 'p95': 75.3, 'p99': 89.8} {'200': 729, '403': 10} sgms 862
+  speed check 0.99 (waited 0 s)
+svm 3 50 49.2 {'median': 39.4, 'p95': 82.7, 'p99': 97.3} {'200': 1434, '403': 41} sgms 1733
+  speed check 0.996 (waited 0 s)
+svm 3 100 100.8 {'median': 66.7, 'p95': 131.5, 'p99': 215.9} {'200': 2987, '403': 37} sgms 2349
+  speed check 1.127 (waited 0 s)
+svm 3 150 140.2 {'median': 9956.6, 'p95': 16070.8, 'p99': 16673.1} {'200': 4135, '403': 71, 'no answer': 233} sgms 1363
+round 1: none x1
+  speed check 1.019 (waited 0 s)
+none 1 25 24.6 {'median': 31.4, 'p95': 71.2, 'p99': 79.0} {'200': 739} sgms 862
+  speed check 0.997 (waited 0 s)
+none 1 50 49.2 {'median': 32.8, 'p95': 76.1, 'p99': 86.3} {'200': 1473, '403': 2} sgms 1733
+  speed check 1.066 (waited 0 s)
+none 1 100 100.8 {'median': 48.6, 'p95': 108.1, 'p99': 228.7} {'200': 3018, '403': 6} sgms 2660
+  speed check 0.979 (waited 60 s)
+none 1 150 148.0 {'median': 70.9, 'p95': 119.1, 'p99': 150.0} {'200': 4431, '403': 8} sgms 2301
+  speed check 1.109 (waited 0 s)
+none 1 200 139.8 {'median': 14438.4, 'p95': 22351.3, 'p99': 23287.8} {'403': 13, '200': 4180, 'no answer': 1723} sgms 1913
+round 2: none x1
+  speed check 1.003 (waited 0 s)
+none 1 25 24.6 {'median': 30.1, 'p95': 71.4, 'p99': 77.3} {'200': 739} sgms 862
+  speed check 1.022 (waited 0 s)
+none 1 50 49.2 {'median': 33.9, 'p95': 78.3, 'p99': 89.0} {'200': 1473, '403': 2} sgms 1733
+  speed check 1.034 (waited 0 s)
+none 1 100 100.8 {'median': 48.9, 'p95': 95.8, 'p99': 119.9} {'200': 3018, '403': 6} sgms 2640
+  speed check 1.129 (waited 0 s)
+none 1 150 148.0 {'median': 89.3, 'p95': 184.4, 'p99': 305.5} {'200': 4431, '403': 8} sgms 2078
+  speed check 1.111 (waited 0 s)
+none 1 200 137.7 {'median': 14948.2, 'p95': 23273.2, 'p99': 24236.5} {'403': 13, '200': 4117, 'no answer': 1786} sgms 1793
+round 2: svm x1
+  speed check 1.021 (waited 0 s)
+svm 1 25 24.6 {'median': 33.8, 'p95': 77.3, 'p99': 87.8} {'200': 729, '403': 10} sgms 862
+  speed check 1.028 (waited 0 s)
+svm 1 50 49.1 {'median': 40.7, 'p95': 85.2, 'p99': 98.0} {'200': 1433, '403': 41, 'RemoteProtocolError': 1} sgms 1732
+  speed check 1.049 (waited 0 s)
+svm 1 100 100.8 {'median': 86.1, 'p95': 255.3, 'p99': 487.2} {'200': 2987, '403': 37} sgms 2319
+  speed check 1.097 (waited 0 s)
+svm 1 150 0.3 {'median': 6363.6, 'p95': 6995.7, 'p99': 6995.7} {'503': 4431, '403': 8} sgms 1106
+round 2: svm x2
+  speed check 1.103 (waited 0 s)
+svm 2 25 24.6 {'median': 33.8, 'p95': 75.3, 'p99': 84.0} {'200': 729, '403': 10} sgms 862
+  speed check 1.042 (waited 0 s)
+svm 2 50 49.2 {'median': 39.7, 'p95': 84.9, 'p99': 94.4} {'200': 1434, '403': 41} sgms 1733
+  speed check 1.036 (waited 0 s)
+svm 2 100 100.8 {'median': 68.1, 'p95': 127.0, 'p99': 165.9} {'200': 2987, '403': 37} sgms 2429
+  speed check 1.011 (waited 60 s)
+svm 2 150 148.0 {'median': 8042.4, 'p95': 14253.8, 'p99': 14803.1} {'200': 4368, '403': 71} sgms 1233
+round 2: svm x3
+  speed check 1.094 (waited 0 s)
+svm 3 25 24.6 {'median': 32.6, 'p95': 75.9, 'p99': 93.2} {'200': 729, '403': 10} sgms 862
+  speed check 1.077 (waited 0 s)
+svm 3 50 49.2 {'median': 37.7, 'p95': 81.7, 'p99': 90.0} {'200': 1434, '403': 41} sgms 1733
+  speed check 1.107 (waited 0 s)
+svm 3 100 100.8 {'median': 65.6, 'p95': 133.3, 'p99': 204.5} {'200': 2987, '403': 37} sgms 2361
+  speed check 0.976 (waited 60 s)
+svm 3 150 148.0 {'median': 383.4, 'p95': 5583.2, 'p99': 6109.9} {'200': 4373, '403': 66} sgms 1850
+round 3: svm x3
+  speed check 1.025 (waited 60 s)
+svm 3 25 24.6 {'median': 34.5, 'p95': 75.9, 'p99': 87.0} {'200': 729, '403': 10} sgms 862
+  speed check 1.056 (waited 0 s)
+svm 3 50 49.2 {'median': 38.6, 'p95': 83.5, 'p99': 97.0} {'200': 1434, '403': 41} sgms 1733
+  speed check 1.04 (waited 0 s)
+svm 3 100 100.8 {'median': 65.5, 'p95': 120.5, 'p99': 164.2} {'200': 2986, '403': 37, 'RemoteProtocolError': 1} sgms 2383
+  speed check 1.149 (waited 0 s)
+svm 3 150 148.0 {'median': 7582.9, 'p95': 14230.1, 'p99': 14864.2} {'200': 4362, '403': 77} sgms 1527
+round 3: none x1
+  speed check 1.053 (waited 0 s)
+none 1 25 24.6 {'median': 31.0, 'p95': 70.7, 'p99': 78.5} {'200': 739} sgms 862
+  speed check 1.01 (waited 0 s)
+none 1 50 49.2 {'median': 36.6, 'p95': 82.1, 'p99': 95.2} {'200': 1473, '403': 2} sgms 1733
+  speed check 1.074 (waited 0 s)
+none 1 100 100.8 {'median': 58.6, 'p95': 128.0, 'p99': 227.9} {'200': 3018, '403': 6} sgms 2553
+  speed check 1.106 (waited 0 s)
+none 1 150 148.0 {'median': 99.3, 'p95': 290.6, 'p99': 412.4} {'200': 4431, '403': 8} sgms 2057
+  speed check 1.135 (waited 0 s)
+none 1 200 140.2 {'median': 14443.6, 'p95': 22963.1, 'p99': 24284.4} {'403': 13, '200': 4194, 'no answer': 1709} sgms 1787
+round 3: svm x1
+  speed check 1.041 (waited 0 s)
+svm 1 25 24.6 {'median': 33.7, 'p95': 76.5, 'p99': 85.7} {'200': 729, '403': 10} sgms 862
+  speed check 1.03 (waited 0 s)
+svm 1 50 49.2 {'median': 38.9, 'p95': 83.8, 'p99': 95.6} {'200': 1434, '403': 41} sgms 1733
+  speed check 1.031 (waited 0 s)
+svm 1 100 100.8 {'median': 100.9, 'p95': 605.6, 'p99': 742.1} {'200': 2987, '403': 37} sgms 2245
+  speed check 1.142 (waited 60 s)
+svm 1 150 0.3 {'median': 4367.5, 'p95': 6548.7, 'p99': 6548.7} {'503': 4431, '403': 8} sgms 260
+round 3: svm x2
+  speed check 1.117 (waited 0 s)
+svm 2 25 24.6 {'median': 34.9, 'p95': 76.0, 'p99': 87.2} {'200': 729, '403': 10} sgms 862
+  speed check 1.101 (waited 0 s)
+svm 2 50 49.2 {'median': 40.8, 'p95': 87.4, 'p99': 104.0} {'200': 1434, '403': 41} sgms 1733
+  speed check 1.119 (waited 0 s)
+svm 2 100 100.8 {'median': 86.2, 'p95': 279.5, 'p99': 420.7} {'200': 2987, '403': 37} sgms 2054
+  speed check 1.076 (waited 120 s)
+svm 2 150 132.9 {'median': 8954.4, 'p95': 16955.5, 'p99': 18205.9} {'200': 3910, '403': 77, 'no answer': 452} sgms 1156
+svm 1 25 runs 3 slowed 0 p99 {'median': 86.6, 'low': 85.7, 'high': 87.8} err 0.0 cpu idms/gw/sgms 10.4 27.1 20.5
+svm 1 50 runs 3 slowed 0 p99 {'median': 98.0, 'low': 95.6, 'high': 120.6} err 0.0 cpu idms/gw/sgms 26.3 63.1 52.4
+svm 1 100 runs 3 slowed 0 p99 {'median': 742.1, 'low': 487.2, 'high': 3525.0} err 0.0 cpu idms/gw/sgms 77.6 165.7 102.5
+svm 1 150 runs 2 slowed 0 p99 {'median': 6772.2, 'low': 6548.7, 'high': 6995.7} err 1.0 cpu idms/gw/sgms 101.3 313.5 28.8
+svm 2 25 runs 3 slowed 0 p99 {'median': 84.0, 'low': 82.3, 'high': 87.2} err 0.0 cpu idms/gw/sgms 11.1 28.4 21.2
+svm 2 50 runs 3 slowed 0 p99 {'median': 104.0, 'low': 94.4, 'high': 119.0} err 0.0 cpu idms/gw/sgms 25.9 66.5 55.5
+svm 2 100 runs 3 slowed 0 p99 {'median': 165.9, 'low': 152.5, 'high': 420.7} err 0.0 cpu idms/gw/sgms 63.3 151.4 99.6
+svm 2 150 runs 3 slowed 0 p99 {'median': 14803.1, 'low': 345.0, 'high': 18205.9} err 0.0 cpu idms/gw/sgms 114.4 325.8 46.1
+svm 2 200 runs 1 slowed 0 p99 {'median': 23340.7, 'low': 23340.7, 'high': 23340.7} err 0.3 cpu idms/gw/sgms 122.9 331.5 42.8
+svm 3 25 runs 3 slowed 0 p99 {'median': 89.8, 'low': 87.0, 'high': 93.2} err 0.0 cpu idms/gw/sgms 10.6 27.3 20.6
+svm 3 50 runs 3 slowed 0 p99 {'median': 97.0, 'low': 90.0, 'high': 97.3} err 0.0 cpu idms/gw/sgms 24.0 61.6 51.5
+svm 3 100 runs 3 slowed 0 p99 {'median': 204.5, 'low': 164.2, 'high': 215.9} err 0.0 cpu idms/gw/sgms 62.7 154.3 97.4
+svm 3 150 runs 3 slowed 0 p99 {'median': 14864.2, 'low': 6109.9, 'high': 16673.1} err 0.0 cpu idms/gw/sgms 114.4 322.2 52.3
+none 1 25 runs 3 slowed 0 p99 {'median': 78.5, 'low': 77.3, 'high': 79.0} err 0.0 cpu idms/gw/sgms 4.0 24.4 20.1
+none 1 50 runs 3 slowed 0 p99 {'median': 89.0, 'low': 86.3, 'high': 95.2} err 0.0 cpu idms/gw/sgms 8.7 57.1 50.0
+none 1 100 runs 3 slowed 0 p99 {'median': 227.9, 'low': 119.9, 'high': 228.7} err 0.0 cpu idms/gw/sgms 19.0 129.0 101.6
+none 1 150 runs 3 slowed 0 p99 {'median': 305.5, 'low': 150.0, 'high': 412.4} err 0.0 cpu idms/gw/sgms 37.6 252.1 103.2
+none 1 200 runs 3 slowed 0 p99 {'median': 24236.5, 'low': 23287.8, 'high': 24284.4} err 0.3 cpu idms/gw/sgms 51.2 360.5 66.0

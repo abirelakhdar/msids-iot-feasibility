@@ -1,0 +1,3364 @@
+{
+ "machine": {
+  "system": "Windows-11-10.0.26200-SP0",
+  "logical_cpus": 8,
+  "python": "3.13.7"
+ },
+ "reference_speed_check_s": 0.1241,
+ "tolerance": 1.15,
+ "rest_s": 300.0,
+ "rounds": [
+  [
+   [
+    "svm",
+    1
+   ],
+   [
+    "svm",
+    2
+   ],
+   [
+    "svm",
+    3
+   ],
+   [
+    "none",
+    1
+   ]
+  ],
+  [
+   [
+    "none",
+    1
+   ],
+   [
+    "svm",
+    1
+   ],
+   [
+    "svm",
+    2
+   ],
+   [
+    "svm",
+    3
+   ]
+  ],
+  [
+   [
+    "svm",
+    3
+   ],
+   [
+    "none",
+    1
+   ],
+   [
+    "svm",
+    1
+   ],
+   [
+    "svm",
+    2
+   ]
+  ]
+ ],
+ "runs": [
+  {
+   "detector": "svm",
+   "idms_copies": 1,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 729,
+      "403": 10
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 33.8,
+      "p95": 76.7,
+      "p99": 86.6
+     },
+     "client_late_ms_p99": 16.7,
+     "client_cpu_percent_of_one_core": [
+      2.1,
+      2.4,
+      2.1,
+      2.0
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 5.9,
+       "cpu_percent_max": 8.4,
+       "memory_mib_max": 47.8
+      },
+      "gateway": {
+       "cpu_percent_mean": 27.3,
+       "cpu_percent_max": 37.9,
+       "memory_mib_max": 201.3
+      },
+      "idms": {
+       "cpu_percent_mean": 10.5,
+       "cpu_percent_max": 15.0,
+       "memory_mib_max": 126.6
+      },
+      "sgms": {
+       "cpu_percent_mean": 20.1,
+       "cpu_percent_max": 32.8,
+       "memory_mib_max": 126.6
+      },
+      "umms": {
+       "cpu_percent_mean": 3.2,
+       "cpu_percent_max": 4.8,
+       "memory_mib_max": 187.2
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.071,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1434,
+      "403": 41
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 44.0,
+      "p95": 92.6,
+      "p99": 120.6
+     },
+     "client_late_ms_p99": 16.5,
+     "client_cpu_percent_of_one_core": [
+      4.5,
+      5.2,
+      3.8,
+      4.6
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 14.2,
+       "cpu_percent_max": 20.8,
+       "memory_mib_max": 51.0
+      },
+      "gateway": {
+       "cpu_percent_mean": 71.2,
+       "cpu_percent_max": 101.4,
+       "memory_mib_max": 205.1
+      },
+      "idms": {
+       "cpu_percent_mean": 28.9,
+       "cpu_percent_max": 40.6,
+       "memory_mib_max": 131.6
+      },
+      "sgms": {
+       "cpu_percent_mean": 59.9,
+       "cpu_percent_max": 82.4,
+       "memory_mib_max": 128.7
+      },
+      "umms": {
+       "cpu_percent_mean": 7.6,
+       "cpu_percent_max": 10.2,
+       "memory_mib_max": 187.3
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.051,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 54.2,
+     "answered_share_of_offered": 0.542,
+     "statuses": {
+      "200": 1614,
+      "403": 12,
+      "503": 1398
+     },
+     "refused_503": 1398,
+     "errors_share": 0.4623,
+     "latency_ms": {
+      "median": 104.7,
+      "p95": 2088.2,
+      "p99": 3525.0
+     },
+     "client_late_ms_p99": 17.2,
+     "client_cpu_percent_of_one_core": [
+      12.0,
+      12.0,
+      12.0,
+      12.3
+     ],
+     "sgms_received_during_rate": 1763,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 45.5,
+       "cpu_percent_max": 87.2,
+       "memory_mib_max": 102.4
+      },
+      "gateway": {
+       "cpu_percent_mean": 236.0,
+       "cpu_percent_max": 363.4,
+       "memory_mib_max": 361.2
+      },
+      "idms": {
+       "cpu_percent_mean": 86.0,
+       "cpu_percent_max": 110.6,
+       "memory_mib_max": 227.0
+      },
+      "sgms": {
+       "cpu_percent_mean": 85.9,
+       "cpu_percent_max": 105.1,
+       "memory_mib_max": 130.3
+      },
+      "umms": {
+       "cpu_percent_mean": 34.8,
+       "cpu_percent_max": 71.7,
+       "memory_mib_max": 205.4
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.024,
+      "waited_s": 240.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 50,
+   "round": 1
+  },
+  {
+   "detector": "svm",
+   "idms_copies": 2,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 729,
+      "403": 10
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 33.3,
+      "p95": 73.7,
+      "p99": 82.3
+     },
+     "client_late_ms_p99": 16.4,
+     "client_cpu_percent_of_one_core": [
+      2.6,
+      3.2,
+      2.5,
+      2.8
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 6.0,
+       "cpu_percent_max": 10.2,
+       "memory_mib_max": 48.0
+      },
+      "gateway": {
+       "cpu_percent_mean": 25.3,
+       "cpu_percent_max": 38.9,
+       "memory_mib_max": 201.9
+      },
+      "idms": {
+       "cpu_percent_mean": 6.0,
+       "cpu_percent_max": 10.8,
+       "memory_mib_max": 115.6
+      },
+      "idms2": {
+       "cpu_percent_mean": 4.3,
+       "cpu_percent_max": 7.3,
+       "memory_mib_max": 116.6
+      },
+      "sgms": {
+       "cpu_percent_mean": 21.0,
+       "cpu_percent_max": 32.6,
+       "memory_mib_max": 123.7
+      },
+      "umms": {
+       "cpu_percent_mean": 3.2,
+       "cpu_percent_max": 4.9,
+       "memory_mib_max": 187.7
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.009,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1434,
+      "403": 41
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 44.3,
+      "p95": 95.5,
+      "p99": 119.0
+     },
+     "client_late_ms_p99": 16.3,
+     "client_cpu_percent_of_one_core": [
+      5.1,
+      5.7,
+      5.9,
+      5.4
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 14.9,
+       "cpu_percent_max": 26.6,
+       "memory_mib_max": 50.5
+      },
+      "gateway": {
+       "cpu_percent_mean": 73.8,
+       "cpu_percent_max": 129.7,
+       "memory_mib_max": 205.6
+      },
+      "idms": {
+       "cpu_percent_mean": 17.1,
+       "cpu_percent_max": 30.5,
+       "memory_mib_max": 118.1
+      },
+      "idms2": {
+       "cpu_percent_mean": 12.1,
+       "cpu_percent_max": 19.9,
+       "memory_mib_max": 119.5
+      },
+      "sgms": {
+       "cpu_percent_mean": 61.6,
+       "cpu_percent_max": 104.2,
+       "memory_mib_max": 125.6
+      },
+      "umms": {
+       "cpu_percent_mean": 9.0,
+       "cpu_percent_max": 16.6,
+       "memory_mib_max": 187.7
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.017,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 2987,
+      "403": 37
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 62.6,
+      "p95": 112.6,
+      "p99": 152.5
+     },
+     "client_late_ms_p99": 15.8,
+     "client_cpu_percent_of_one_core": [
+      10.8,
+      11.2,
+      10.5,
+      11.1
+     ],
+     "sgms_received_during_rate": 2543,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 27.1,
+       "cpu_percent_max": 35.2,
+       "memory_mib_max": 54.9
+      },
+      "gateway": {
+       "cpu_percent_mean": 140.8,
+       "cpu_percent_max": 180.6,
+       "memory_mib_max": 216.9
+      },
+      "idms": {
+       "cpu_percent_mean": 35.0,
+       "cpu_percent_max": 46.8,
+       "memory_mib_max": 122.4
+      },
+      "idms2": {
+       "cpu_percent_mean": 23.9,
+       "cpu_percent_max": 32.7,
+       "memory_mib_max": 122.7
+      },
+      "sgms": {
+       "cpu_percent_mean": 99.6,
+       "cpu_percent_max": 104.5,
+       "memory_mib_max": 128.4
+      },
+      "umms": {
+       "cpu_percent_mean": 16.4,
+       "cpu_percent_max": 22.5,
+       "memory_mib_max": 188.0
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 0.972,
+      "waited_s": 60.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 148.0,
+     "answered_share_of_offered": 0.986,
+     "statuses": {
+      "200": 4373,
+      "403": 66
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 103.2,
+      "p95": 244.6,
+      "p99": 345.0
+     },
+     "client_late_ms_p99": 15.6,
+     "client_cpu_percent_of_one_core": [
+      18.7,
+      17.9,
+      17.8,
+      18.2
+     ],
+     "sgms_received_during_rate": 2150,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 46.2,
+       "cpu_percent_max": 57.8,
+       "memory_mib_max": 67.3
+      },
+      "gateway": {
+       "cpu_percent_mean": 254.4,
+       "cpu_percent_max": 326.9,
+       "memory_mib_max": 239.0
+      },
+      "idms": {
+       "cpu_percent_mean": 62.3,
+       "cpu_percent_max": 80.4,
+       "memory_mib_max": 128.7
+      },
+      "idms2": {
+       "cpu_percent_mean": 42.5,
+       "cpu_percent_max": 56.5,
+       "memory_mib_max": 128.0
+      },
+      "sgms": {
+       "cpu_percent_mean": 95.7,
+       "cpu_percent_max": 103.4,
+       "memory_mib_max": 131.4
+      },
+      "umms": {
+       "cpu_percent_mean": 29.2,
+       "cpu_percent_max": 39.8,
+       "memory_mib_max": 188.2
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.064,
+      "waited_s": 60.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 200,
+     "sent": 5916,
+     "answered_per_s": 144.7,
+     "answered_share_of_offered": 0.723,
+     "statuses": {
+      "200": 4237,
+      "403": 103,
+      "no answer": 1576
+     },
+     "refused_503": 0,
+     "errors_share": 0.2664,
+     "latency_ms": {
+      "median": 13105.8,
+      "p95": 21460.5,
+      "p99": 23340.7
+     },
+     "client_late_ms_p99": 15.9,
+     "client_cpu_percent_of_one_core": [
+      14.2,
+      14.6,
+      14.8,
+      14.6
+     ],
+     "sgms_received_during_rate": 1232,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 79.7,
+       "cpu_percent_max": 91.4,
+       "memory_mib_max": 117.8
+      },
+      "gateway": {
+       "cpu_percent_mean": 331.5,
+       "cpu_percent_max": 370.7,
+       "memory_mib_max": 470.7
+      },
+      "idms": {
+       "cpu_percent_mean": 72.0,
+       "cpu_percent_max": 96.3,
+       "memory_mib_max": 150.0
+      },
+      "idms2": {
+       "cpu_percent_mean": 50.9,
+       "cpu_percent_max": 72.2,
+       "memory_mib_max": 139.0
+      },
+      "sgms": {
+       "cpu_percent_mean": 42.8,
+       "cpu_percent_max": 58.5,
+       "memory_mib_max": 135.0
+      },
+      "umms": {
+       "cpu_percent_mean": 48.7,
+       "cpu_percent_max": 69.8,
+       "memory_mib_max": 211.5
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.015,
+      "waited_s": 60.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 150,
+   "round": 1
+  },
+  {
+   "detector": "svm",
+   "idms_copies": 3,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 729,
+      "403": 10
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 33.6,
+      "p95": 75.3,
+      "p99": 89.8
+     },
+     "client_late_ms_p99": 16.2,
+     "client_cpu_percent_of_one_core": [
+      2.9,
+      3.0,
+      2.2,
+      2.5
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 5.7,
+       "cpu_percent_max": 10.3,
+       "memory_mib_max": 48.4
+      },
+      "gateway": {
+       "cpu_percent_mean": 28.2,
+       "cpu_percent_max": 47.9,
+       "memory_mib_max": 200.9
+      },
+      "idms": {
+       "cpu_percent_mean": 5.1,
+       "cpu_percent_max": 10.4,
+       "memory_mib_max": 115.2
+      },
+      "idms2": {
+       "cpu_percent_mean": 2.5,
+       "cpu_percent_max": 3.8,
+       "memory_mib_max": 115.2
+      },
+      "idms3": {
+       "cpu_percent_mean": 2.6,
+       "cpu_percent_max": 5.5,
+       "memory_mib_max": 115.5
+      },
+      "sgms": {
+       "cpu_percent_mean": 20.6,
+       "cpu_percent_max": 37.3,
+       "memory_mib_max": 122.5
+      },
+      "umms": {
+       "cpu_percent_mean": 3.4,
+       "cpu_percent_max": 5.8,
+       "memory_mib_max": 186.6
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.023,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1434,
+      "403": 41
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 39.4,
+      "p95": 82.7,
+      "p99": 97.3
+     },
+     "client_late_ms_p99": 16.2,
+     "client_cpu_percent_of_one_core": [
+      4.9,
+      5.2,
+      4.4,
+      5.3
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 12.5,
+       "cpu_percent_max": 15.8,
+       "memory_mib_max": 51.6
+      },
+      "gateway": {
+       "cpu_percent_mean": 61.6,
+       "cpu_percent_max": 82.2,
+       "memory_mib_max": 205.3
+      },
+      "idms": {
+       "cpu_percent_mean": 11.4,
+       "cpu_percent_max": 15.8,
+       "memory_mib_max": 118.3
+      },
+      "idms2": {
+       "cpu_percent_mean": 6.5,
+       "cpu_percent_max": 9.3,
+       "memory_mib_max": 117.5
+      },
+      "idms3": {
+       "cpu_percent_mean": 6.1,
+       "cpu_percent_max": 7.9,
+       "memory_mib_max": 118.2
+      },
+      "sgms": {
+       "cpu_percent_mean": 51.5,
+       "cpu_percent_max": 75.4,
+       "memory_mib_max": 124.5
+      },
+      "umms": {
+       "cpu_percent_mean": 7.3,
+       "cpu_percent_max": 9.1,
+       "memory_mib_max": 186.6
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 0.99,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 2987,
+      "403": 37
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 66.7,
+      "p95": 131.5,
+      "p99": 215.9
+     },
+     "client_late_ms_p99": 15.8,
+     "client_cpu_percent_of_one_core": [
+      11.2,
+      12.1,
+      11.0,
+      12.2
+     ],
+     "sgms_received_during_rate": 2349,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 29.2,
+       "cpu_percent_max": 38.7,
+       "memory_mib_max": 55.4
+      },
+      "gateway": {
+       "cpu_percent_mean": 154.3,
+       "cpu_percent_max": 203.1,
+       "memory_mib_max": 216.1
+      },
+      "idms": {
+       "cpu_percent_mean": 29.7,
+       "cpu_percent_max": 41.9,
+       "memory_mib_max": 122.4
+      },
+      "idms2": {
+       "cpu_percent_mean": 16.4,
+       "cpu_percent_max": 25.8,
+       "memory_mib_max": 119.2
+      },
+      "idms3": {
+       "cpu_percent_mean": 16.6,
+       "cpu_percent_max": 22.5,
+       "memory_mib_max": 119.1
+      },
+      "sgms": {
+       "cpu_percent_mean": 97.3,
+       "cpu_percent_max": 104.4,
+       "memory_mib_max": 126.5
+      },
+      "umms": {
+       "cpu_percent_mean": 18.1,
+       "cpu_percent_max": 24.1,
+       "memory_mib_max": 187.1
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 0.996,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 140.2,
+     "answered_share_of_offered": 0.935,
+     "statuses": {
+      "200": 4135,
+      "403": 71,
+      "no answer": 233
+     },
+     "refused_503": 0,
+     "errors_share": 0.0525,
+     "latency_ms": {
+      "median": 9956.6,
+      "p95": 16070.8,
+      "p99": 16673.1
+     },
+     "client_late_ms_p99": 15.9,
+     "client_cpu_percent_of_one_core": [
+      14.9,
+      14.4,
+      15.7,
+      13.8
+     ],
+     "sgms_received_during_rate": 1363,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 78.7,
+       "cpu_percent_max": 95.8,
+       "memory_mib_max": 131.2
+      },
+      "gateway": {
+       "cpu_percent_mean": 339.6,
+       "cpu_percent_max": 360.5,
+       "memory_mib_max": 449.5
+      },
+      "idms": {
+       "cpu_percent_mean": 54.4,
+       "cpu_percent_max": 82.4,
+       "memory_mib_max": 142.6
+      },
+      "idms2": {
+       "cpu_percent_mean": 31.1,
+       "cpu_percent_max": 48.4,
+       "memory_mib_max": 126.8
+      },
+      "idms3": {
+       "cpu_percent_mean": 30.9,
+       "cpu_percent_max": 48.8,
+       "memory_mib_max": 128.1
+      },
+      "sgms": {
+       "cpu_percent_mean": 48.7,
+       "cpu_percent_max": 99.2,
+       "memory_mib_max": 128.3
+      },
+      "umms": {
+       "cpu_percent_mean": 47.0,
+       "cpu_percent_max": 75.7,
+       "memory_mib_max": 212.6
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.127,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 100,
+   "round": 1
+  },
+  {
+   "detector": "none",
+   "idms_copies": 1,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 739
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 31.4,
+      "p95": 71.2,
+      "p99": 79.0
+     },
+     "client_late_ms_p99": 16.0,
+     "client_cpu_percent_of_one_core": [
+      2.1,
+      2.3,
+      1.8,
+      2.2
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 6.0,
+       "cpu_percent_max": 8.9,
+       "memory_mib_max": 48.2
+      },
+      "gateway": {
+       "cpu_percent_mean": 26.7,
+       "cpu_percent_max": 39.4,
+       "memory_mib_max": 199.8
+      },
+      "idms": {
+       "cpu_percent_mean": 3.7,
+       "cpu_percent_max": 6.0,
+       "memory_mib_max": 48.9
+      },
+      "sgms": {
+       "cpu_percent_mean": 20.1,
+       "cpu_percent_max": 29.8,
+       "memory_mib_max": 122.6
+      },
+      "umms": {
+       "cpu_percent_mean": 3.4,
+       "cpu_percent_max": 4.8,
+       "memory_mib_max": 187.8
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.019,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1473,
+      "403": 2
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 32.8,
+      "p95": 76.1,
+      "p99": 86.3
+     },
+     "client_late_ms_p99": 16.1,
+     "client_cpu_percent_of_one_core": [
+      4.6,
+      5.7,
+      5.0,
+      4.6
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 11.0,
+       "cpu_percent_max": 14.4,
+       "memory_mib_max": 50.3
+      },
+      "gateway": {
+       "cpu_percent_mean": 56.8,
+       "cpu_percent_max": 89.9,
+       "memory_mib_max": 202.5
+      },
+      "idms": {
+       "cpu_percent_mean": 8.3,
+       "cpu_percent_max": 13.3,
+       "memory_mib_max": 52.1
+      },
+      "sgms": {
+       "cpu_percent_mean": 50.0,
+       "cpu_percent_max": 72.1,
+       "memory_mib_max": 124.7
+      },
+      "umms": {
+       "cpu_percent_mean": 6.9,
+       "cpu_percent_max": 10.6,
+       "memory_mib_max": 187.7
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 0.997,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 3018,
+      "403": 6
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 48.6,
+      "p95": 108.1,
+      "p99": 228.7
+     },
+     "client_late_ms_p99": 15.9,
+     "client_cpu_percent_of_one_core": [
+      11.4,
+      11.4,
+      10.7,
+      11.5
+     ],
+     "sgms_received_during_rate": 2660,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 25.9,
+       "cpu_percent_max": 35.5,
+       "memory_mib_max": 54.8
+      },
+      "gateway": {
+       "cpu_percent_mean": 130.2,
+       "cpu_percent_max": 192.7,
+       "memory_mib_max": 214.4
+      },
+      "idms": {
+       "cpu_percent_mean": 19.0,
+       "cpu_percent_max": 26.6,
+       "memory_mib_max": 56.2
+      },
+      "sgms": {
+       "cpu_percent_mean": 101.6,
+       "cpu_percent_max": 103.3,
+       "memory_mib_max": 127.3
+      },
+      "umms": {
+       "cpu_percent_mean": 14.6,
+       "cpu_percent_max": 24.4,
+       "memory_mib_max": 188.0
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.066,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 148.0,
+     "answered_share_of_offered": 0.986,
+     "statuses": {
+      "200": 4431,
+      "403": 8
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 70.9,
+      "p95": 119.1,
+      "p99": 150.0
+     },
+     "client_late_ms_p99": 15.6,
+     "client_cpu_percent_of_one_core": [
+      17.1,
+      15.2,
+      17.1,
+      16.9
+     ],
+     "sgms_received_during_rate": 2301,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 42.2,
+       "cpu_percent_max": 52.2,
+       "memory_mib_max": 59.9
+      },
+      "gateway": {
+       "cpu_percent_mean": 211.8,
+       "cpu_percent_max": 256.2,
+       "memory_mib_max": 230.1
+      },
+      "idms": {
+       "cpu_percent_mean": 32.2,
+       "cpu_percent_max": 40.2,
+       "memory_mib_max": 60.1
+      },
+      "sgms": {
+       "cpu_percent_mean": 97.9,
+       "cpu_percent_max": 105.3,
+       "memory_mib_max": 130.3
+      },
+      "umms": {
+       "cpu_percent_mean": 25.6,
+       "cpu_percent_max": 31.7,
+       "memory_mib_max": 188.2
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 0.979,
+      "waited_s": 60.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 200,
+     "sent": 5916,
+     "answered_per_s": 139.8,
+     "answered_share_of_offered": 0.699,
+     "statuses": {
+      "403": 13,
+      "200": 4180,
+      "no answer": 1723
+     },
+     "refused_503": 0,
+     "errors_share": 0.2912,
+     "latency_ms": {
+      "median": 14438.4,
+      "p95": 22351.3,
+      "p99": 23287.8
+     },
+     "client_late_ms_p99": 17.3,
+     "client_cpu_percent_of_one_core": [
+      16.2,
+      15.4,
+      15.6,
+      14.2
+     ],
+     "sgms_received_during_rate": 1913,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 78.5,
+       "cpu_percent_max": 99.4,
+       "memory_mib_max": 132.9
+      },
+      "gateway": {
+       "cpu_percent_mean": 334.7,
+       "cpu_percent_max": 373.6,
+       "memory_mib_max": 476.9
+      },
+      "idms": {
+       "cpu_percent_mean": 45.7,
+       "cpu_percent_max": 87.7,
+       "memory_mib_max": 128.7
+      },
+      "sgms": {
+       "cpu_percent_mean": 67.9,
+       "cpu_percent_max": 103.7,
+       "memory_mib_max": 131.7
+      },
+      "umms": {
+       "cpu_percent_mean": 43.3,
+       "cpu_percent_max": 76.7,
+       "memory_mib_max": 247.8
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.109,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 150,
+   "round": 1
+  },
+  {
+   "detector": "none",
+   "idms_copies": 1,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 739
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 30.1,
+      "p95": 71.4,
+      "p99": 77.3
+     },
+     "client_late_ms_p99": 16.4,
+     "client_cpu_percent_of_one_core": [
+      1.9,
+      2.3,
+      1.9,
+      1.8
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 5.5,
+       "cpu_percent_max": 8.6,
+       "memory_mib_max": 49.4
+      },
+      "gateway": {
+       "cpu_percent_mean": 24.4,
+       "cpu_percent_max": 36.6,
+       "memory_mib_max": 200.7
+      },
+      "idms": {
+       "cpu_percent_mean": 4.1,
+       "cpu_percent_max": 7.0,
+       "memory_mib_max": 47.9
+      },
+      "sgms": {
+       "cpu_percent_mean": 19.9,
+       "cpu_percent_max": 30.1,
+       "memory_mib_max": 122.1
+      },
+      "umms": {
+       "cpu_percent_mean": 3.4,
+       "cpu_percent_max": 4.8,
+       "memory_mib_max": 186.8
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.003,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1473,
+      "403": 2
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 33.9,
+      "p95": 78.3,
+      "p99": 89.0
+     },
+     "client_late_ms_p99": 16.1,
+     "client_cpu_percent_of_one_core": [
+      4.7,
+      5.0,
+      5.4,
+      5.6
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 11.1,
+       "cpu_percent_max": 15.1,
+       "memory_mib_max": 51.4
+      },
+      "gateway": {
+       "cpu_percent_mean": 57.1,
+       "cpu_percent_max": 89.6,
+       "memory_mib_max": 203.7
+      },
+      "idms": {
+       "cpu_percent_mean": 8.7,
+       "cpu_percent_max": 13.7,
+       "memory_mib_max": 51.1
+      },
+      "sgms": {
+       "cpu_percent_mean": 48.7,
+       "cpu_percent_max": 72.9,
+       "memory_mib_max": 124.3
+      },
+      "umms": {
+       "cpu_percent_mean": 7.2,
+       "cpu_percent_max": 11.2,
+       "memory_mib_max": 187.0
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.022,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 3018,
+      "403": 6
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 48.9,
+      "p95": 95.8,
+      "p99": 119.9
+     },
+     "client_late_ms_p99": 15.6,
+     "client_cpu_percent_of_one_core": [
+      9.8,
+      9.6,
+      10.4,
+      10.3
+     ],
+     "sgms_received_during_rate": 2640,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 25.8,
+       "cpu_percent_max": 35.6,
+       "memory_mib_max": 54.2
+      },
+      "gateway": {
+       "cpu_percent_mean": 121.2,
+       "cpu_percent_max": 178.9,
+       "memory_mib_max": 211.3
+      },
+      "idms": {
+       "cpu_percent_mean": 19.0,
+       "cpu_percent_max": 25.8,
+       "memory_mib_max": 52.9
+      },
+      "sgms": {
+       "cpu_percent_mean": 102.3,
+       "cpu_percent_max": 104.7,
+       "memory_mib_max": 126.7
+      },
+      "umms": {
+       "cpu_percent_mean": 15.2,
+       "cpu_percent_max": 21.4,
+       "memory_mib_max": 187.3
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.034,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 148.0,
+     "answered_share_of_offered": 0.986,
+     "statuses": {
+      "200": 4431,
+      "403": 8
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 89.3,
+      "p95": 184.4,
+      "p99": 305.5
+     },
+     "client_late_ms_p99": 15.9,
+     "client_cpu_percent_of_one_core": [
+      18.6,
+      18.5,
+      19.0,
+      18.5
+     ],
+     "sgms_received_during_rate": 2078,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 48.2,
+       "cpu_percent_max": 62.4,
+       "memory_mib_max": 63.5
+      },
+      "gateway": {
+       "cpu_percent_mean": 252.1,
+       "cpu_percent_max": 347.0,
+       "memory_mib_max": 228.1
+      },
+      "idms": {
+       "cpu_percent_mean": 37.6,
+       "cpu_percent_max": 49.7,
+       "memory_mib_max": 56.7
+      },
+      "sgms": {
+       "cpu_percent_mean": 103.2,
+       "cpu_percent_max": 106.3,
+       "memory_mib_max": 127.8
+      },
+      "umms": {
+       "cpu_percent_mean": 30.3,
+       "cpu_percent_max": 39.7,
+       "memory_mib_max": 187.6
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.129,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 200,
+     "sent": 5916,
+     "answered_per_s": 137.7,
+     "answered_share_of_offered": 0.688,
+     "statuses": {
+      "403": 13,
+      "200": 4117,
+      "no answer": 1786
+     },
+     "refused_503": 0,
+     "errors_share": 0.3019,
+     "latency_ms": {
+      "median": 14948.2,
+      "p95": 23273.2,
+      "p99": 24236.5
+     },
+     "client_late_ms_p99": 16.1,
+     "client_cpu_percent_of_one_core": [
+      15.8,
+      16.0,
+      14.0,
+      14.7
+     ],
+     "sgms_received_during_rate": 1793,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 79.0,
+       "cpu_percent_max": 98.6,
+       "memory_mib_max": 132.1
+      },
+      "gateway": {
+       "cpu_percent_mean": 360.5,
+       "cpu_percent_max": 380.5,
+       "memory_mib_max": 465.6
+      },
+      "idms": {
+       "cpu_percent_mean": 52.6,
+       "cpu_percent_max": 91.5,
+       "memory_mib_max": 131.6
+      },
+      "sgms": {
+       "cpu_percent_mean": 62.7,
+       "cpu_percent_max": 91.2,
+       "memory_mib_max": 128.5
+      },
+      "umms": {
+       "cpu_percent_mean": 50.0,
+       "cpu_percent_max": 81.9,
+       "memory_mib_max": 240.6
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.111,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 150,
+   "round": 2
+  },
+  {
+   "detector": "svm",
+   "idms_copies": 1,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 729,
+      "403": 10
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 33.8,
+      "p95": 77.3,
+      "p99": 87.8
+     },
+     "client_late_ms_p99": 16.4,
+     "client_cpu_percent_of_one_core": [
+      2.8,
+      2.6,
+      2.4,
+      2.5
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 5.6,
+       "cpu_percent_max": 8.1,
+       "memory_mib_max": 46.3
+      },
+      "gateway": {
+       "cpu_percent_mean": 27.1,
+       "cpu_percent_max": 36.5,
+       "memory_mib_max": 202.2
+      },
+      "idms": {
+       "cpu_percent_mean": 10.3,
+       "cpu_percent_max": 15.0,
+       "memory_mib_max": 126.0
+      },
+      "sgms": {
+       "cpu_percent_mean": 20.6,
+       "cpu_percent_max": 31.4,
+       "memory_mib_max": 126.4
+      },
+      "umms": {
+       "cpu_percent_mean": 3.3,
+       "cpu_percent_max": 4.5,
+       "memory_mib_max": 188.3
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.021,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.1,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1433,
+      "403": 41,
+      "RemoteProtocolError": 1
+     },
+     "refused_503": 0,
+     "errors_share": 0.0007,
+     "latency_ms": {
+      "median": 40.7,
+      "p95": 85.2,
+      "p99": 98.0
+     },
+     "client_late_ms_p99": 16.3,
+     "client_cpu_percent_of_one_core": [
+      3.8,
+      4.7,
+      4.1,
+      4.2
+     ],
+     "sgms_received_during_rate": 1732,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 13.5,
+       "cpu_percent_max": 20.1,
+       "memory_mib_max": 48.4
+      },
+      "gateway": {
+       "cpu_percent_mean": 63.1,
+       "cpu_percent_max": 98.5,
+       "memory_mib_max": 206.1
+      },
+      "idms": {
+       "cpu_percent_mean": 26.3,
+       "cpu_percent_max": 41.6,
+       "memory_mib_max": 130.1
+      },
+      "sgms": {
+       "cpu_percent_mean": 50.0,
+       "cpu_percent_max": 82.5,
+       "memory_mib_max": 128.5
+      },
+      "umms": {
+       "cpu_percent_mean": 7.7,
+       "cpu_percent_max": 11.9,
+       "memory_mib_max": 188.6
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.028,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 2987,
+      "403": 37
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 86.1,
+      "p95": 255.3,
+      "p99": 487.2
+     },
+     "client_late_ms_p99": 15.9,
+     "client_cpu_percent_of_one_core": [
+      12.7,
+      12.8,
+      12.0,
+      12.9
+     ],
+     "sgms_received_during_rate": 2319,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 28.8,
+       "cpu_percent_max": 41.8,
+       "memory_mib_max": 52.6
+      },
+      "gateway": {
+       "cpu_percent_mean": 161.6,
+       "cpu_percent_max": 237.8,
+       "memory_mib_max": 225.6
+      },
+      "idms": {
+       "cpu_percent_mean": 72.4,
+       "cpu_percent_max": 104.8,
+       "memory_mib_max": 151.7
+      },
+      "sgms": {
+       "cpu_percent_mean": 102.8,
+       "cpu_percent_max": 104.9,
+       "memory_mib_max": 130.4
+      },
+      "umms": {
+       "cpu_percent_mean": 18.8,
+       "cpu_percent_max": 28.9,
+       "memory_mib_max": 188.8
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.049,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 0.3,
+     "answered_share_of_offered": 0.002,
+     "statuses": {
+      "503": 4431,
+      "403": 8
+     },
+     "refused_503": 4431,
+     "errors_share": 0.9982,
+     "latency_ms": {
+      "median": 6363.6,
+      "p95": 6995.7,
+      "p99": 6995.7
+     },
+     "client_late_ms_p99": 15.9,
+     "client_cpu_percent_of_one_core": [
+      16.4,
+      15.8,
+      16.5,
+      15.9
+     ],
+     "sgms_received_during_rate": 1106,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 52.0,
+       "cpu_percent_max": 84.5,
+       "memory_mib_max": 78.6
+      },
+      "gateway": {
+       "cpu_percent_mean": 316.4,
+       "cpu_percent_max": 366.3,
+       "memory_mib_max": 435.2
+      },
+      "idms": {
+       "cpu_percent_mean": 100.8,
+       "cpu_percent_max": 110.0,
+       "memory_mib_max": 334.1
+      },
+      "sgms": {
+       "cpu_percent_mean": 46.3,
+       "cpu_percent_max": 103.3,
+       "memory_mib_max": 131.8
+      },
+      "umms": {
+       "cpu_percent_mean": 57.4,
+       "cpu_percent_max": 83.2,
+       "memory_mib_max": 208.6
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.097,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 100,
+   "round": 2
+  },
+  {
+   "detector": "svm",
+   "idms_copies": 2,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 729,
+      "403": 10
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 33.8,
+      "p95": 75.3,
+      "p99": 84.0
+     },
+     "client_late_ms_p99": 16.4,
+     "client_cpu_percent_of_one_core": [
+      2.1,
+      2.4,
+      2.0,
+      2.6
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 5.7,
+       "cpu_percent_max": 8.5,
+       "memory_mib_max": 48.6
+      },
+      "gateway": {
+       "cpu_percent_mean": 28.4,
+       "cpu_percent_max": 41.5,
+       "memory_mib_max": 202.0
+      },
+      "idms": {
+       "cpu_percent_mean": 6.6,
+       "cpu_percent_max": 12.0,
+       "memory_mib_max": 116.7
+      },
+      "idms2": {
+       "cpu_percent_mean": 4.6,
+       "cpu_percent_max": 9.5,
+       "memory_mib_max": 116.7
+      },
+      "sgms": {
+       "cpu_percent_mean": 21.2,
+       "cpu_percent_max": 30.5,
+       "memory_mib_max": 124.6
+      },
+      "umms": {
+       "cpu_percent_mean": 3.5,
+       "cpu_percent_max": 5.0,
+       "memory_mib_max": 186.9
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.103,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1434,
+      "403": 41
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 39.7,
+      "p95": 84.9,
+      "p99": 94.4
+     },
+     "client_late_ms_p99": 16.2,
+     "client_cpu_percent_of_one_core": [
+      4.2,
+      4.5,
+      4.5,
+      5.2
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 11.1,
+       "cpu_percent_max": 14.2,
+       "memory_mib_max": 50.8
+      },
+      "gateway": {
+       "cpu_percent_mean": 58.5,
+       "cpu_percent_max": 90.3,
+       "memory_mib_max": 205.9
+      },
+      "idms": {
+       "cpu_percent_mean": 13.4,
+       "cpu_percent_max": 21.2,
+       "memory_mib_max": 118.4
+      },
+      "idms2": {
+       "cpu_percent_mean": 10.0,
+       "cpu_percent_max": 15.1,
+       "memory_mib_max": 119.4
+      },
+      "sgms": {
+       "cpu_percent_mean": 49.2,
+       "cpu_percent_max": 68.9,
+       "memory_mib_max": 126.3
+      },
+      "umms": {
+       "cpu_percent_mean": 7.1,
+       "cpu_percent_max": 11.4,
+       "memory_mib_max": 187.0
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.042,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 2987,
+      "403": 37
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 68.1,
+      "p95": 127.0,
+      "p99": 165.9
+     },
+     "client_late_ms_p99": 15.9,
+     "client_cpu_percent_of_one_core": [
+      11.8,
+      12.8,
+      11.4,
+      12.1
+     ],
+     "sgms_received_during_rate": 2429,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 27.6,
+       "cpu_percent_max": 42.0,
+       "memory_mib_max": 54.7
+      },
+      "gateway": {
+       "cpu_percent_mean": 151.4,
+       "cpu_percent_max": 224.9,
+       "memory_mib_max": 216.2
+      },
+      "idms": {
+       "cpu_percent_mean": 38.9,
+       "cpu_percent_max": 55.9,
+       "memory_mib_max": 122.7
+      },
+      "idms2": {
+       "cpu_percent_mean": 24.4,
+       "cpu_percent_max": 42.7,
+       "memory_mib_max": 122.9
+      },
+      "sgms": {
+       "cpu_percent_mean": 102.4,
+       "cpu_percent_max": 104.2,
+       "memory_mib_max": 129.1
+      },
+      "umms": {
+       "cpu_percent_mean": 17.7,
+       "cpu_percent_max": 26.7,
+       "memory_mib_max": 187.1
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.036,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 148.0,
+     "answered_share_of_offered": 0.986,
+     "statuses": {
+      "200": 4368,
+      "403": 71
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 8042.4,
+      "p95": 14253.8,
+      "p99": 14803.1
+     },
+     "client_late_ms_p99": 15.8,
+     "client_cpu_percent_of_one_core": [
+      14.3,
+      14.9,
+      14.8,
+      14.7
+     ],
+     "sgms_received_during_rate": 1233,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 77.8,
+       "cpu_percent_max": 94.9,
+       "memory_mib_max": 103.0
+      },
+      "gateway": {
+       "cpu_percent_mean": 325.8,
+       "cpu_percent_max": 358.0,
+       "memory_mib_max": 468.4
+      },
+      "idms": {
+       "cpu_percent_mean": 67.4,
+       "cpu_percent_max": 94.4,
+       "memory_mib_max": 138.2
+      },
+      "idms2": {
+       "cpu_percent_mean": 47.0,
+       "cpu_percent_max": 62.2,
+       "memory_mib_max": 135.6
+      },
+      "sgms": {
+       "cpu_percent_mean": 43.3,
+       "cpu_percent_max": 100.3,
+       "memory_mib_max": 131.6
+      },
+      "umms": {
+       "cpu_percent_mean": 46.5,
+       "cpu_percent_max": 60.1,
+       "memory_mib_max": 208.6
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.011,
+      "waited_s": 60.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 100,
+   "round": 2
+  },
+  {
+   "detector": "svm",
+   "idms_copies": 3,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 729,
+      "403": 10
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 32.6,
+      "p95": 75.9,
+      "p99": 93.2
+     },
+     "client_late_ms_p99": 16.3,
+     "client_cpu_percent_of_one_core": [
+      2.3,
+      1.9,
+      2.1,
+      2.1
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 5.6,
+       "cpu_percent_max": 9.1,
+       "memory_mib_max": 46.7
+      },
+      "gateway": {
+       "cpu_percent_mean": 25.6,
+       "cpu_percent_max": 43.6,
+       "memory_mib_max": 200.2
+      },
+      "idms": {
+       "cpu_percent_mean": 4.6,
+       "cpu_percent_max": 7.7,
+       "memory_mib_max": 114.7
+      },
+      "idms2": {
+       "cpu_percent_mean": 3.0,
+       "cpu_percent_max": 7.6,
+       "memory_mib_max": 114.8
+      },
+      "idms3": {
+       "cpu_percent_mean": 3.0,
+       "cpu_percent_max": 8.4,
+       "memory_mib_max": 114.8
+      },
+      "sgms": {
+       "cpu_percent_mean": 21.6,
+       "cpu_percent_max": 41.8,
+       "memory_mib_max": 123.5
+      },
+      "umms": {
+       "cpu_percent_mean": 3.5,
+       "cpu_percent_max": 5.6,
+       "memory_mib_max": 188.8
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.094,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1434,
+      "403": 41
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 37.7,
+      "p95": 81.7,
+      "p99": 90.0
+     },
+     "client_late_ms_p99": 16.3,
+     "client_cpu_percent_of_one_core": [
+      5.1,
+      5.1,
+      5.0,
+      4.5
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 12.6,
+       "cpu_percent_max": 18.6,
+       "memory_mib_max": 49.6
+      },
+      "gateway": {
+       "cpu_percent_mean": 62.6,
+       "cpu_percent_max": 94.3,
+       "memory_mib_max": 204.0
+      },
+      "idms": {
+       "cpu_percent_mean": 11.6,
+       "cpu_percent_max": 17.4,
+       "memory_mib_max": 117.4
+      },
+      "idms2": {
+       "cpu_percent_mean": 6.2,
+       "cpu_percent_max": 8.4,
+       "memory_mib_max": 116.9
+      },
+      "idms3": {
+       "cpu_percent_mean": 6.5,
+       "cpu_percent_max": 9.4,
+       "memory_mib_max": 116.3
+      },
+      "sgms": {
+       "cpu_percent_mean": 52.6,
+       "cpu_percent_max": 75.8,
+       "memory_mib_max": 125.4
+      },
+      "umms": {
+       "cpu_percent_mean": 7.6,
+       "cpu_percent_max": 10.5,
+       "memory_mib_max": 188.9
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.077,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 2987,
+      "403": 37
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 65.6,
+      "p95": 133.3,
+      "p99": 204.5
+     },
+     "client_late_ms_p99": 15.9,
+     "client_cpu_percent_of_one_core": [
+      11.3,
+      11.5,
+      10.3,
+      10.8
+     ],
+     "sgms_received_during_rate": 2361,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 29.1,
+       "cpu_percent_max": 39.6,
+       "memory_mib_max": 54.3
+      },
+      "gateway": {
+       "cpu_percent_mean": 155.4,
+       "cpu_percent_max": 214.7,
+       "memory_mib_max": 215.5
+      },
+      "idms": {
+       "cpu_percent_mean": 30.5,
+       "cpu_percent_max": 43.4,
+       "memory_mib_max": 121.9
+      },
+      "idms2": {
+       "cpu_percent_mean": 16.3,
+       "cpu_percent_max": 25.6,
+       "memory_mib_max": 119.1
+      },
+      "idms3": {
+       "cpu_percent_mean": 16.4,
+       "cpu_percent_max": 23.4,
+       "memory_mib_max": 118.6
+      },
+      "sgms": {
+       "cpu_percent_mean": 97.4,
+       "cpu_percent_max": 105.0,
+       "memory_mib_max": 127.3
+      },
+      "umms": {
+       "cpu_percent_mean": 17.9,
+       "cpu_percent_max": 25.7,
+       "memory_mib_max": 189.0
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.107,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 148.0,
+     "answered_share_of_offered": 0.986,
+     "statuses": {
+      "200": 4373,
+      "403": 66
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 383.4,
+      "p95": 5583.2,
+      "p99": 6109.9
+     },
+     "client_late_ms_p99": 15.7,
+     "client_cpu_percent_of_one_core": [
+      17.0,
+      15.7,
+      17.7,
+      16.3
+     ],
+     "sgms_received_during_rate": 1850,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 58.9,
+       "cpu_percent_max": 89.9,
+       "memory_mib_max": 94.4
+      },
+      "gateway": {
+       "cpu_percent_mean": 288.6,
+       "cpu_percent_max": 354.3,
+       "memory_mib_max": 378.6
+      },
+      "idms": {
+       "cpu_percent_mean": 49.1,
+       "cpu_percent_max": 67.0,
+       "memory_mib_max": 132.3
+      },
+      "idms2": {
+       "cpu_percent_mean": 27.0,
+       "cpu_percent_max": 36.0,
+       "memory_mib_max": 125.5
+      },
+      "idms3": {
+       "cpu_percent_mean": 27.2,
+       "cpu_percent_max": 37.3,
+       "memory_mib_max": 124.4
+      },
+      "sgms": {
+       "cpu_percent_mean": 72.4,
+       "cpu_percent_max": 104.8,
+       "memory_mib_max": 130.8
+      },
+      "umms": {
+       "cpu_percent_mean": 37.4,
+       "cpu_percent_max": 57.2,
+       "memory_mib_max": 203.8
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 0.976,
+      "waited_s": 60.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 100,
+   "round": 2
+  },
+  {
+   "detector": "svm",
+   "idms_copies": 3,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 729,
+      "403": 10
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 34.5,
+      "p95": 75.9,
+      "p99": 87.0
+     },
+     "client_late_ms_p99": 16.4,
+     "client_cpu_percent_of_one_core": [
+      2.5,
+      2.3,
+      2.9,
+      2.6
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 6.0,
+       "cpu_percent_max": 9.0,
+       "memory_mib_max": 47.2
+      },
+      "gateway": {
+       "cpu_percent_mean": 27.3,
+       "cpu_percent_max": 40.1,
+       "memory_mib_max": 200.4
+      },
+      "idms": {
+       "cpu_percent_mean": 4.6,
+       "cpu_percent_max": 6.5,
+       "memory_mib_max": 114.1
+      },
+      "idms2": {
+       "cpu_percent_mean": 2.9,
+       "cpu_percent_max": 5.5,
+       "memory_mib_max": 116.6
+      },
+      "idms3": {
+       "cpu_percent_mean": 3.1,
+       "cpu_percent_max": 4.7,
+       "memory_mib_max": 116.9
+      },
+      "sgms": {
+       "cpu_percent_mean": 20.1,
+       "cpu_percent_max": 35.8,
+       "memory_mib_max": 121.7
+      },
+      "umms": {
+       "cpu_percent_mean": 3.5,
+       "cpu_percent_max": 5.1,
+       "memory_mib_max": 188.2
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.025,
+      "waited_s": 60.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1434,
+      "403": 41
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 38.6,
+      "p95": 83.5,
+      "p99": 97.0
+     },
+     "client_late_ms_p99": 16.1,
+     "client_cpu_percent_of_one_core": [
+      4.5,
+      5.5,
+      5.4,
+      4.9
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 11.4,
+       "cpu_percent_max": 14.7,
+       "memory_mib_max": 50.1
+      },
+      "gateway": {
+       "cpu_percent_mean": 56.2,
+       "cpu_percent_max": 73.2,
+       "memory_mib_max": 204.5
+      },
+      "idms": {
+       "cpu_percent_mean": 10.2,
+       "cpu_percent_max": 13.4,
+       "memory_mib_max": 116.8
+      },
+      "idms2": {
+       "cpu_percent_mean": 5.9,
+       "cpu_percent_max": 9.2,
+       "memory_mib_max": 119.1
+      },
+      "idms3": {
+       "cpu_percent_mean": 5.7,
+       "cpu_percent_max": 7.8,
+       "memory_mib_max": 119.1
+      },
+      "sgms": {
+       "cpu_percent_mean": 46.2,
+       "cpu_percent_max": 62.1,
+       "memory_mib_max": 124.5
+      },
+      "umms": {
+       "cpu_percent_mean": 6.7,
+       "cpu_percent_max": 8.5,
+       "memory_mib_max": 188.5
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.056,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 2986,
+      "403": 37,
+      "RemoteProtocolError": 1
+     },
+     "refused_503": 0,
+     "errors_share": 0.0003,
+     "latency_ms": {
+      "median": 65.5,
+      "p95": 120.5,
+      "p99": 164.2
+     },
+     "client_late_ms_p99": 16.1,
+     "client_cpu_percent_of_one_core": [
+      11.8,
+      12.4,
+      10.8,
+      11.8
+     ],
+     "sgms_received_during_rate": 2383,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 28.7,
+       "cpu_percent_max": 39.2,
+       "memory_mib_max": 54.0
+      },
+      "gateway": {
+       "cpu_percent_mean": 151.4,
+       "cpu_percent_max": 214.7,
+       "memory_mib_max": 215.5
+      },
+      "idms": {
+       "cpu_percent_mean": 29.7,
+       "cpu_percent_max": 42.7,
+       "memory_mib_max": 121.0
+      },
+      "idms2": {
+       "cpu_percent_mean": 16.0,
+       "cpu_percent_max": 22.9,
+       "memory_mib_max": 120.5
+      },
+      "idms3": {
+       "cpu_percent_mean": 16.1,
+       "cpu_percent_max": 23.6,
+       "memory_mib_max": 120.4
+      },
+      "sgms": {
+       "cpu_percent_mean": 98.1,
+       "cpu_percent_max": 104.1,
+       "memory_mib_max": 126.3
+      },
+      "umms": {
+       "cpu_percent_mean": 17.9,
+       "cpu_percent_max": 26.4,
+       "memory_mib_max": 188.4
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.04,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 148.0,
+     "answered_share_of_offered": 0.986,
+     "statuses": {
+      "200": 4362,
+      "403": 77
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 7582.9,
+      "p95": 14230.1,
+      "p99": 14864.2
+     },
+     "client_late_ms_p99": 16.1,
+     "client_cpu_percent_of_one_core": [
+      14.9,
+      14.9,
+      15.7,
+      15.9
+     ],
+     "sgms_received_during_rate": 1527,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 72.9,
+       "cpu_percent_max": 93.0,
+       "memory_mib_max": 106.3
+      },
+      "gateway": {
+       "cpu_percent_mean": 322.2,
+       "cpu_percent_max": 354.2,
+       "memory_mib_max": 441.2
+      },
+      "idms": {
+       "cpu_percent_mean": 53.5,
+       "cpu_percent_max": 78.0,
+       "memory_mib_max": 135.5
+      },
+      "idms2": {
+       "cpu_percent_mean": 30.3,
+       "cpu_percent_max": 43.7,
+       "memory_mib_max": 125.9
+      },
+      "idms3": {
+       "cpu_percent_mean": 30.6,
+       "cpu_percent_max": 42.0,
+       "memory_mib_max": 125.5
+      },
+      "sgms": {
+       "cpu_percent_mean": 52.3,
+       "cpu_percent_max": 105.0,
+       "memory_mib_max": 127.6
+      },
+      "umms": {
+       "cpu_percent_mean": 45.9,
+       "cpu_percent_max": 67.7,
+       "memory_mib_max": 209.9
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.149,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 100,
+   "round": 3
+  },
+  {
+   "detector": "none",
+   "idms_copies": 1,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 739
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 31.0,
+      "p95": 70.7,
+      "p99": 78.5
+     },
+     "client_late_ms_p99": 16.4,
+     "client_cpu_percent_of_one_core": [
+      2.8,
+      2.7,
+      2.4,
+      2.5
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 5.9,
+       "cpu_percent_max": 8.4,
+       "memory_mib_max": 47.2
+      },
+      "gateway": {
+       "cpu_percent_mean": 24.3,
+       "cpu_percent_max": 35.0,
+       "memory_mib_max": 200.9
+      },
+      "idms": {
+       "cpu_percent_mean": 4.0,
+       "cpu_percent_max": 6.8,
+       "memory_mib_max": 48.0
+      },
+      "sgms": {
+       "cpu_percent_mean": 20.8,
+       "cpu_percent_max": 29.6,
+       "memory_mib_max": 122.0
+      },
+      "umms": {
+       "cpu_percent_mean": 3.4,
+       "cpu_percent_max": 4.7,
+       "memory_mib_max": 188.0
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.053,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1473,
+      "403": 2
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 36.6,
+      "p95": 82.1,
+      "p99": 95.2
+     },
+     "client_late_ms_p99": 16.5,
+     "client_cpu_percent_of_one_core": [
+      3.4,
+      4.5,
+      5.0,
+      4.3
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 12.9,
+       "cpu_percent_max": 18.0,
+       "memory_mib_max": 49.4
+      },
+      "gateway": {
+       "cpu_percent_mean": 57.7,
+       "cpu_percent_max": 80.6,
+       "memory_mib_max": 204.3
+      },
+      "idms": {
+       "cpu_percent_mean": 9.4,
+       "cpu_percent_max": 12.7,
+       "memory_mib_max": 51.5
+      },
+      "sgms": {
+       "cpu_percent_mean": 53.5,
+       "cpu_percent_max": 72.6,
+       "memory_mib_max": 123.7
+      },
+      "umms": {
+       "cpu_percent_mean": 7.7,
+       "cpu_percent_max": 10.7,
+       "memory_mib_max": 188.3
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.01,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 3018,
+      "403": 6
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 58.6,
+      "p95": 128.0,
+      "p99": 227.9
+     },
+     "client_late_ms_p99": 15.8,
+     "client_cpu_percent_of_one_core": [
+      9.8,
+      10.0,
+      9.1,
+      10.7
+     ],
+     "sgms_received_during_rate": 2553,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 27.3,
+       "cpu_percent_max": 55.9,
+       "memory_mib_max": 53.3
+      },
+      "gateway": {
+       "cpu_percent_mean": 129.0,
+       "cpu_percent_max": 299.5,
+       "memory_mib_max": 214.1
+      },
+      "idms": {
+       "cpu_percent_mean": 19.2,
+       "cpu_percent_max": 43.0,
+       "memory_mib_max": 53.4
+      },
+      "sgms": {
+       "cpu_percent_mean": 101.0,
+       "cpu_percent_max": 105.2,
+       "memory_mib_max": 126.0
+      },
+      "umms": {
+       "cpu_percent_mean": 16.3,
+       "cpu_percent_max": 31.7,
+       "memory_mib_max": 188.4
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.074,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 148.0,
+     "answered_share_of_offered": 0.986,
+     "statuses": {
+      "200": 4431,
+      "403": 8
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 99.3,
+      "p95": 290.6,
+      "p99": 412.4
+     },
+     "client_late_ms_p99": 15.7,
+     "client_cpu_percent_of_one_core": [
+      20.2,
+      19.2,
+      20.4,
+      19.6
+     ],
+     "sgms_received_during_rate": 2057,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 49.9,
+       "cpu_percent_max": 65.7,
+       "memory_mib_max": 63.3
+      },
+      "gateway": {
+       "cpu_percent_mean": 253.7,
+       "cpu_percent_max": 363.0,
+       "memory_mib_max": 232.9
+      },
+      "idms": {
+       "cpu_percent_mean": 38.6,
+       "cpu_percent_max": 51.0,
+       "memory_mib_max": 56.3
+      },
+      "sgms": {
+       "cpu_percent_mean": 103.3,
+       "cpu_percent_max": 105.5,
+       "memory_mib_max": 128.1
+      },
+      "umms": {
+       "cpu_percent_mean": 29.9,
+       "cpu_percent_max": 42.6,
+       "memory_mib_max": 188.8
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.106,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 200,
+     "sent": 5916,
+     "answered_per_s": 140.2,
+     "answered_share_of_offered": 0.701,
+     "statuses": {
+      "403": 13,
+      "200": 4194,
+      "no answer": 1709
+     },
+     "refused_503": 0,
+     "errors_share": 0.2889,
+     "latency_ms": {
+      "median": 14443.6,
+      "p95": 22963.1,
+      "p99": 24284.4
+     },
+     "client_late_ms_p99": 16.3,
+     "client_cpu_percent_of_one_core": [
+      15.3,
+      15.7,
+      15.1,
+      14.6
+     ],
+     "sgms_received_during_rate": 1787,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 80.2,
+       "cpu_percent_max": 99.5,
+       "memory_mib_max": 130.3
+      },
+      "gateway": {
+       "cpu_percent_mean": 361.6,
+       "cpu_percent_max": 380.6,
+       "memory_mib_max": 457.6
+      },
+      "idms": {
+       "cpu_percent_mean": 51.2,
+       "cpu_percent_max": 91.0,
+       "memory_mib_max": 127.9
+      },
+      "sgms": {
+       "cpu_percent_mean": 66.0,
+       "cpu_percent_max": 90.2,
+       "memory_mib_max": 130.4
+      },
+      "umms": {
+       "cpu_percent_mean": 47.3,
+       "cpu_percent_max": 88.0,
+       "memory_mib_max": 242.6
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.135,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 150,
+   "round": 3
+  },
+  {
+   "detector": "svm",
+   "idms_copies": 1,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 729,
+      "403": 10
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 33.7,
+      "p95": 76.5,
+      "p99": 85.7
+     },
+     "client_late_ms_p99": 16.1,
+     "client_cpu_percent_of_one_core": [
+      2.8,
+      2.8,
+      2.7,
+      2.8
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 5.6,
+       "cpu_percent_max": 8.5,
+       "memory_mib_max": 47.6
+      },
+      "gateway": {
+       "cpu_percent_mean": 27.0,
+       "cpu_percent_max": 38.9,
+       "memory_mib_max": 201.5
+      },
+      "idms": {
+       "cpu_percent_mean": 10.4,
+       "cpu_percent_max": 16.2,
+       "memory_mib_max": 124.8
+      },
+      "sgms": {
+       "cpu_percent_mean": 20.5,
+       "cpu_percent_max": 29.3,
+       "memory_mib_max": 126.8
+      },
+      "umms": {
+       "cpu_percent_mean": 3.5,
+       "cpu_percent_max": 4.8,
+       "memory_mib_max": 187.4
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.041,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1434,
+      "403": 41
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 38.9,
+      "p95": 83.8,
+      "p99": 95.6
+     },
+     "client_late_ms_p99": 16.2,
+     "client_cpu_percent_of_one_core": [
+      4.1,
+      4.6,
+      4.4,
+      5.0
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 12.7,
+       "cpu_percent_max": 19.2,
+       "memory_mib_max": 50.1
+      },
+      "gateway": {
+       "cpu_percent_mean": 61.5,
+       "cpu_percent_max": 97.0,
+       "memory_mib_max": 205.0
+      },
+      "idms": {
+       "cpu_percent_mean": 24.9,
+       "cpu_percent_max": 39.0,
+       "memory_mib_max": 128.0
+      },
+      "sgms": {
+       "cpu_percent_mean": 52.4,
+       "cpu_percent_max": 74.4,
+       "memory_mib_max": 128.5
+      },
+      "umms": {
+       "cpu_percent_mean": 7.0,
+       "cpu_percent_max": 9.8,
+       "memory_mib_max": 187.7
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.03,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 2987,
+      "403": 37
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 100.9,
+      "p95": 605.6,
+      "p99": 742.1
+     },
+     "client_late_ms_p99": 15.8,
+     "client_cpu_percent_of_one_core": [
+      11.8,
+      11.5,
+      11.0,
+      11.9
+     ],
+     "sgms_received_during_rate": 2245,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 32.9,
+       "cpu_percent_max": 50.6,
+       "memory_mib_max": 57.3
+      },
+      "gateway": {
+       "cpu_percent_mean": 165.7,
+       "cpu_percent_max": 272.7,
+       "memory_mib_max": 240.4
+      },
+      "idms": {
+       "cpu_percent_mean": 77.6,
+       "cpu_percent_max": 109.6,
+       "memory_mib_max": 157.7
+      },
+      "sgms": {
+       "cpu_percent_mean": 102.5,
+       "cpu_percent_max": 104.8,
+       "memory_mib_max": 130.8
+      },
+      "umms": {
+       "cpu_percent_mean": 19.7,
+       "cpu_percent_max": 30.9,
+       "memory_mib_max": 187.9
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.031,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 0.3,
+     "answered_share_of_offered": 0.002,
+     "statuses": {
+      "503": 4431,
+      "403": 8
+     },
+     "refused_503": 4431,
+     "errors_share": 0.9982,
+     "latency_ms": {
+      "median": 4367.5,
+      "p95": 6548.7,
+      "p99": 6548.7
+     },
+     "client_late_ms_p99": 16.4,
+     "client_cpu_percent_of_one_core": [
+      17.5,
+      17.1,
+      18.3,
+      17.1
+     ],
+     "sgms_received_during_rate": 260,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 51.9,
+       "cpu_percent_max": 80.5,
+       "memory_mib_max": 81.7
+      },
+      "gateway": {
+       "cpu_percent_mean": 310.7,
+       "cpu_percent_max": 371.3,
+       "memory_mib_max": 446.0
+      },
+      "idms": {
+       "cpu_percent_mean": 101.8,
+       "cpu_percent_max": 108.5,
+       "memory_mib_max": 336.2
+      },
+      "sgms": {
+       "cpu_percent_mean": 11.2,
+       "cpu_percent_max": 87.8,
+       "memory_mib_max": 134.3
+      },
+      "umms": {
+       "cpu_percent_mean": 57.3,
+       "cpu_percent_max": 75.0,
+       "memory_mib_max": 205.8
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.142,
+      "waited_s": 60.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 100,
+   "round": 3
+  },
+  {
+   "detector": "svm",
+   "idms_copies": 2,
+   "levels": [
+    {
+     "offered_per_s": 25,
+     "sent": 739,
+     "answered_per_s": 24.6,
+     "answered_share_of_offered": 0.985,
+     "statuses": {
+      "200": 729,
+      "403": 10
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 34.9,
+      "p95": 76.0,
+      "p99": 87.2
+     },
+     "client_late_ms_p99": 16.4,
+     "client_cpu_percent_of_one_core": [
+      2.6,
+      2.3,
+      2.4,
+      2.1
+     ],
+     "sgms_received_during_rate": 862,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 5.8,
+       "cpu_percent_max": 9.2,
+       "memory_mib_max": 47.3
+      },
+      "gateway": {
+       "cpu_percent_mean": 28.5,
+       "cpu_percent_max": 41.8,
+       "memory_mib_max": 200.7
+      },
+      "idms": {
+       "cpu_percent_mean": 6.5,
+       "cpu_percent_max": 11.1,
+       "memory_mib_max": 117.6
+      },
+      "idms2": {
+       "cpu_percent_mean": 4.6,
+       "cpu_percent_max": 8.2,
+       "memory_mib_max": 119.4
+      },
+      "sgms": {
+       "cpu_percent_mean": 21.9,
+       "cpu_percent_max": 34.5,
+       "memory_mib_max": 122.3
+      },
+      "umms": {
+       "cpu_percent_mean": 3.6,
+       "cpu_percent_max": 5.2,
+       "memory_mib_max": 188.5
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.117,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 50,
+     "sent": 1475,
+     "answered_per_s": 49.2,
+     "answered_share_of_offered": 0.983,
+     "statuses": {
+      "200": 1434,
+      "403": 41
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 40.8,
+      "p95": 87.4,
+      "p99": 104.0
+     },
+     "client_late_ms_p99": 16.2,
+     "client_cpu_percent_of_one_core": [
+      6.0,
+      5.7,
+      6.2,
+      5.6
+     ],
+     "sgms_received_during_rate": 1733,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 13.7,
+       "cpu_percent_max": 19.2,
+       "memory_mib_max": 50.2
+      },
+      "gateway": {
+       "cpu_percent_mean": 66.5,
+       "cpu_percent_max": 90.8,
+       "memory_mib_max": 203.5
+      },
+      "idms": {
+       "cpu_percent_mean": 15.3,
+       "cpu_percent_max": 21.1,
+       "memory_mib_max": 119.5
+      },
+      "idms2": {
+       "cpu_percent_mean": 10.6,
+       "cpu_percent_max": 15.2,
+       "memory_mib_max": 122.6
+      },
+      "sgms": {
+       "cpu_percent_mean": 55.5,
+       "cpu_percent_max": 72.7,
+       "memory_mib_max": 124.1
+      },
+      "umms": {
+       "cpu_percent_mean": 8.1,
+       "cpu_percent_max": 11.6,
+       "memory_mib_max": 188.6
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.101,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 100,
+     "sent": 3024,
+     "answered_per_s": 100.8,
+     "answered_share_of_offered": 1.008,
+     "statuses": {
+      "200": 2987,
+      "403": 37
+     },
+     "refused_503": 0,
+     "errors_share": 0.0,
+     "latency_ms": {
+      "median": 86.2,
+      "p95": 279.5,
+      "p99": 420.7
+     },
+     "client_late_ms_p99": 16.0,
+     "client_cpu_percent_of_one_core": [
+      13.8,
+      13.2,
+      13.7,
+      14.4
+     ],
+     "sgms_received_during_rate": 2054,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 36.6,
+       "cpu_percent_max": 58.9,
+       "memory_mib_max": 56.0
+      },
+      "gateway": {
+       "cpu_percent_mean": 191.2,
+       "cpu_percent_max": 332.3,
+       "memory_mib_max": 221.9
+      },
+      "idms": {
+       "cpu_percent_mean": 46.8,
+       "cpu_percent_max": 88.9,
+       "memory_mib_max": 124.0
+      },
+      "idms2": {
+       "cpu_percent_mean": 32.3,
+       "cpu_percent_max": 52.4,
+       "memory_mib_max": 125.3
+      },
+      "sgms": {
+       "cpu_percent_mean": 98.2,
+       "cpu_percent_max": 105.2,
+       "memory_mib_max": 126.2
+      },
+      "umms": {
+       "cpu_percent_mean": 22.6,
+       "cpu_percent_max": 36.3,
+       "memory_mib_max": 188.5
+      }
+     },
+     "within_limit": true,
+     "fallen_behind": false,
+     "speed_check": {
+      "ratio_to_reference": 1.119,
+      "waited_s": 0.0,
+      "slowed": false
+     }
+    },
+    {
+     "offered_per_s": 150,
+     "sent": 4439,
+     "answered_per_s": 132.9,
+     "answered_share_of_offered": 0.886,
+     "statuses": {
+      "200": 3910,
+      "403": 77,
+      "no answer": 452
+     },
+     "refused_503": 0,
+     "errors_share": 0.1018,
+     "latency_ms": {
+      "median": 8954.4,
+      "p95": 16955.5,
+      "p99": 18205.9
+     },
+     "client_late_ms_p99": 16.8,
+     "client_cpu_percent_of_one_core": [
+      14.2,
+      13.3,
+      14.0,
+      13.7
+     ],
+     "sgms_received_during_rate": 1156,
+     "containers": {
+      "dcms": {
+       "cpu_percent_mean": 76.7,
+       "cpu_percent_max": 96.4,
+       "memory_mib_max": 111.1
+      },
+      "gateway": {
+       "cpu_percent_mean": 335.2,
+       "cpu_percent_max": 355.3,
+       "memory_mib_max": 432.3
+      },
+      "idms": {
+       "cpu_percent_mean": 68.9,
+       "cpu_percent_max": 94.5,
+       "memory_mib_max": 151.4
+      },
+      "idms2": {
+       "cpu_percent_mean": 48.9,
+       "cpu_percent_max": 74.3,
+       "memory_mib_max": 141.9
+      },
+      "sgms": {
+       "cpu_percent_mean": 46.1,
+       "cpu_percent_max": 99.5,
+       "memory_mib_max": 129.2
+      },
+      "umms": {
+       "cpu_percent_mean": 46.7,
+       "cpu_percent_max": 66.0,
+       "memory_mib_max": 218.8
+      }
+     },
+     "within_limit": false,
+     "fallen_behind": true,
+     "speed_check": {
+      "ratio_to_reference": 1.076,
+      "waited_s": 120.0,
+      "slowed": false
+     }
+    }
+   ],
+   "limit_per_s": 100,
+   "round": 3
+  }
+ ]
+}

@@ -1,21 +1,23 @@
-"""Feasibility check of the MSIDS-IoT request path (Section 4.2 of the paper).
+"""Minimal prototype of the architecture paper.
 
-    docker compose up -d --build
+    docker compose -f docker-compose.yml up -d --build
     python -m experiments.mvp_demo
-    docker compose down
+    docker compose -f docker-compose.yml down
 
 A handful of hand-written requests go through the real gateway, UMMS, IDMS and
 DCMS. It shows that each outcome of the request path happens on the running
 services: executed, refused by access control, blocked by the IDMS before the
 device acts, and an altered trace rejected. It measures nothing: no dataset,
-no learned model, no detection rate, no latency; these are outside the scope of this check.
+no learned model, no rate, no latency. Those belong to the experimental paper.
 
 The IDMS holds a placeholder policy (experiments/mvp/rules.json): the door is
 not unlocked between midnight and five. It stands in for the detector.
 
-With FEASIBILITY_TLS=1 every hop uses HTTPS (docker-compose.https.yml on top of
-docker-compose.yml, certificates from experiments/feasibility/make_certs.py)
-and the results go to results/mvp_https.
+With FEASIBILITY_TLS=1 every hop uses HTTPS (docker-compose.https.yml on top
+of docker-compose.yml, certificates from experiments/feasibility/make_certs.py)
+and the results go to results/mvp_https. On that stack each account logs in and sends its token, the gateway
+signs the traces, and the altered trace is given a recomputed hash, which only
+the signature can catch.
 """
 import json
 import os
@@ -34,6 +36,7 @@ SCHEME = "https" if TLS else "http"
 URLS = {"gateway": f"{SCHEME}://127.0.0.1:8300", "idms": f"{SCHEME}://127.0.0.1:8301",
         "dcms": f"{SCHEME}://127.0.0.1:8302"}
 OUT = Path("results/mvp_https" if TLS else "results/mvp")
+KEYS = Path("experiments/feasibility/tls")
 
 # Accounts of the UMMS: admin_01 is the resident, user_01 another member of the
 # household, guest_01 a visitor who may use the lamp only.
@@ -55,12 +58,13 @@ def state_of(dcms, device_id: str) -> dict:
     return dcms.get(f"/devices/{device_id}").json()["state"]
 
 
-def send(gateway, dcms, scenario: dict) -> dict:
+def send(gateway, dcms, scenario: dict, tokens: dict | None = None) -> dict:
     before = state_of(dcms, scenario["device_id"])
+    fields = ("device_id", "action", "origin") if tokens else ("user_id", "device_id", "action", "origin")
     response = gateway.post(
         "/request",
-        json={key: scenario[key] for key in ("user_id", "device_id", "action", "origin")},
-        headers={"X-Sim-Time": scenario["time"]},
+        json={key: scenario[key] for key in fields},
+        headers={"X-Sim-Time": scenario["time"], **(tokens or {}).get(scenario["user_id"], {})},
     )
     body = response.json()
     return {
@@ -79,10 +83,12 @@ def send(gateway, dcms, scenario: dict) -> dict:
     }
 
 
-def altered_trace(idms) -> dict:
+def altered_trace(idms, key=None) -> dict:
     """A trace the gateway would have built for the household member's lamp
     request, altered after hashing into an unlock of the door, then given to
-    the IDMS. It is not sent to the device whatever the answer."""
+    the IDMS. It is not sent to the device whatever the answer. With the
+    gateway's key, the trace is first signed as the gateway signs it, and its
+    hash is recomputed after the change, as anyone could do."""
     trace = ExecutionTrace(
         trace_id="tr_altered_demo",
         timestamp=datetime(2026, 10, 15, 3, 20, tzinfo=timezone.utc),
@@ -92,15 +98,21 @@ def altered_trace(idms) -> dict:
         device_state={"power": "off"},
         status="pending",
     )
-    trace.trace_hash = trace.compute_hash()
+    if key is None:
+        trace.trace_hash = trace.compute_hash()
+    else:
+        from shared.signing import sign_trace
+        sign_trace(trace, key)
     trace.target = TraceTarget(service="DCMS", device_id="lock_01", device_type="lock")
     trace.action = "unlock"
+    if key is not None:
+        trace.trace_hash = trace.compute_hash()
     verdict = idms.post("/analyze", json=trace.model_dump(mode="json")).json()
     return {
         "scenario": "Trace altered between the gateway and the IDMS",
         "time": trace.timestamp.isoformat(),
         "user_id": "user_01",
-        "request": "turn_on lamp_01, altered into unlock lock_01",
+        "request": "turn_on lamp_01, altered into unlock lock_01" + (", hash recomputed" if key else ""),
         "http_status": None,
         "status": "rejected by the IDMS",
         "idms_decision": verdict["decision"],
@@ -112,10 +124,20 @@ def altered_trace(idms) -> dict:
     }
 
 
-def run(gateway, idms, dcms) -> list[dict]:
-    outcomes = [send(gateway, dcms, scenario) for scenario in SCENARIOS]
-    outcomes.append(altered_trace(idms))
+def run(gateway, idms, dcms, tokens=None, key=None) -> list[dict]:
+    outcomes = [send(gateway, dcms, scenario, tokens) for scenario in SCENARIOS]
+    outcomes.append(altered_trace(idms, key))
     return outcomes
+
+
+def log_in(gateway) -> dict:
+    passwords = json.loads((KEYS / "accounts.json").read_text(encoding="utf-8"))
+    tokens = {}
+    for account, password in passwords.items():
+        reply = gateway.post("/login", json={"user_id": account, "password": password})
+        reply.raise_for_status()
+        tokens[account] = {"Authorization": "Bearer " + reply.json()["token"]}
+    return tokens
 
 
 def as_expected(outcome: dict) -> bool:
@@ -147,9 +169,20 @@ def main() -> None:
     clients["dcms"].post("/reset").raise_for_status()
     clients["idms"].post("/reset").raise_for_status()
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "traces.jsonl").write_text("", encoding="utf-8")
+    log = OUT / "traces.jsonl"
+    if TLS:
+        # The gateway chains its log from the last line it found at start-up:
+        # emptying the file behind it would break the chain. Start from no log.
+        if log.exists() and log.read_text(encoding="utf-8"):
+            sys.exit(f"remove {log} before starting the services")
+    else:
+        log.write_text("", encoding="utf-8")
 
-    outcomes = run(clients["gateway"], clients["idms"], clients["dcms"])
+    tokens = key = None
+    if TLS:
+        from shared.signing import private_key
+        tokens, key = log_in(clients["gateway"]), private_key(KEYS / "trace_signing.key")
+    outcomes = run(clients["gateway"], clients["idms"], clients["dcms"], tokens, key)
 
     (OUT / "outcomes.json").write_text(json.dumps(outcomes, indent=1), encoding="utf-8")
     for number, outcome in enumerate(outcomes, 1):

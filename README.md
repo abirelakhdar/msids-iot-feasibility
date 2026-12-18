@@ -1,144 +1,121 @@
-# MSIDS-IoT: feasibility check of the request path
+# MSIDS-IoT: experimental proof of concept
 
-This repository contains the code and the recorded outcomes of the feasibility
-check reported in Section 4.2 of the paper *Trace-Driven Dual-Layer Intrusion Detection for Smart Homes Built on
-Microservices and Machine Learning*
-(A. El Akhdar, C. Baidada, A. Kartit, M. Hanine).
+This repository contains the code and the recorded results of the experimental
+proof of concept reported in Section 4 of the paper *A Trace-Driven Dual-Layer
+Intrusion Detection Architecture for Smart Homes Built on Microservices and
+Machine Learning* (A. El Akhdar, C. Baidada, A. Kartit, M. Hanine).
 
-It implements the request path of the MSIDS-IoT architecture as four Python
-(FastAPI) services, each in its own Docker container:
+It implements the request path of the MSIDS-IoT architecture and a minimal
+Security Guard Microservice as five Python (FastAPI) services, each in its own
+Docker container:
 
 | Service | Folder | Role |
 |---|---|---|
-| MS Gateway | `gateway/` | Single entry point; reads the device state, asks the UMMS, builds and hashes the execution trace, calls the IDMS, forwards allowed commands, logs every trace |
-| UMMS | `umms/` | Users and roles: administrator (resident), user (household member), guest (visitor) |
-| IDMS | `idms/` | Checks the trace hash, computes features from the trace and the recent history of the home, applies a replaceable detector, answers ALLOW or REJECT |
+| MS Gateway | `gateway/` | Single entry point; checks the user's token, reads the device state, asks the UMMS, builds the execution trace, signs it, calls the IDMS, forwards allowed commands, appends every trace to a chained, signed log and sends it to the SGMS |
+| UMMS | `umms/` | Users, roles (administrator, user, guest) and login with short-lived signed tokens |
+| IDMS | `idms/` | Checks the gateway's signature, computes 49 features from the trace and the recent history of the home, applies a replaceable detector, answers ALLOW or REJECT |
 | DCMS | `dcms/` | Simulated lamp, thermostat and door lock with their states |
+| SGMS | `sgms/` | Follows the behavior of each account over time (one Isolation Forest per account, plus count limits) and raises alerts; can suspend an account |
 
-The execution trace is defined in `shared/trace_schema.py`.
+The execution trace is defined in `shared/trace_schema.py`; the Ed25519
+signatures of traces and tokens are in `shared/signing.py`. Every hop uses HTTPS
+with a test certificate authority.
 
-## What the check shows, and what it does not
+The home, its accounts and its misuse are small and synthetic. The results show
+that the architecture can be built, that its services interact as designed, and
+what this costs; they do not measure detection performance on real households.
 
-Six requests are run against the running containers (`experiments/mvp_demo.py`):
+## Experiments and results
 
-| # | Request (account) | Outcome |
+Table 9 of the paper lists the experiments. Each one, with its code and results:
+
+| Experiment (paper) | Code | Results |
 |---|---|---|
-| 1 | Unlock the door at 18:05 (resident) | Executed |
-| 2 | Lock the door at 18:06 (resident) | Executed |
-| 3 | Turn on the lamp at 19:30 (household member) | Executed |
-| 4 | Unlock the door at 20:15 (visitor) | Refused by the UMMS; the IDMS is not called |
-| 5 | Unlock the door at 03:10 (resident's account) | Blocked by the IDMS before the lock moves |
-| 6 | Trace altered after the gateway, sent to the IDMS | Rejected (hash mismatch) |
+| Six requests through the services (Table 6, Listing 1) | `experiments/mvp_demo.py` | `results/mvp_https/` |
+| No detector, a rule and two trained models in the IDMS, 199 requests, four runs; SGMS; IDMS stopped; chained log checked (Table 7, Figure 7, Sections 4.4 and 4.6) | `experiments/feasibility/run.py` | `results/feasibility_d10/https_full/` |
+| The same run on four versions of the prototype (Section 4.3) | `run.py` with `docker-compose.feasibility-variants.yml` | `results/feasibility_d10/` (`http_full`, `https_full`, `https_no_sgms`, `https_plain`) |
+| Misuse made differently from training (Section 4.5) | `experiments/feasibility/variant_test.py` | `results/feasibility_variants/` |
+| Load test, 30 homes, one to three IDMS copies, three runs (Table 8, Figure 8) | `experiments/feasibility/load_rounds.py` | `results/load_rounds/` |
 
-The IDMS holds a **placeholder policy** (`experiments/mvp/rules.json`): a single
-rule that refuses to unlock the door between midnight and five, loaded through the
-same interface as a trained model. The check therefore shows that the services
-interact as designed; it does **not** measure detection performance, latency or
-scale. Devices are simulated, the caller's identity is taken from the request (no
-authentication), and traces are hashed but not signed. The services talk HTTPS
-with test certificates (see below), as the architecture requires.
+Table 7 of the paper (`results/feasibility_d10/https_full/summary.json`; one row
+per request in `requests.csv`), on a laptop with 8 logical processors, Windows 11
+and Docker Desktop. Precision, recall, F1 and false positive rate are computed on
+the 196 requests that reach the IDMS:
 
-The recorded outcomes and traces are in `results/mvp_https/` (`outcomes.json`,
-`traces.jsonl`); `results/mvp/` holds the same six requests over plain HTTP,
-with the same outcomes.
-
-## Second run: trained models, latency, resources, failure of the IDMS
-
-The second part of Section 4.2 (Table 8) puts two simple trained models in the
-IDMS, next to the rule, and measures what the IDMS costs.
-
-- `experiments/feasibility/scenario.py` generates the requests of a synthetic
-  home: three accounts (resident, household member, visitor), a lamp, a
-  thermostat and a door lock, daily habits written by hand, and four kinds of
-  misuse (door unlocked at night, extreme heating setpoint, lamp switched six
-  times in 75 seconds, visitor trying the lock).
-- `experiments/feasibility/train.py` trains a decision tree and an SVM on 60
-  days of such requests and saves them in `experiments/feasibility/models/`
-  (the saved models are included, written with scikit-learn 1.9.1).
-- `experiments/feasibility/run.py` sends 199 test requests from 18 later days
-  through the gateway, four times for each detector (none, rule, tree, SVM),
-  exchanging the detector in the running IDMS between runs. It also times the
-  IDMS alone, samples CPU and memory with `docker stats`, then stops the IDMS
-  to see what the gateway does without it.
-
-Every hop uses HTTPS: from the client to the gateway and from the gateway to
-the UMMS, the IDMS and the DCMS, with a test certificate authority whose
-certificate each caller verifies (`experiments/feasibility/make_certs.py`,
-`docker-compose.feasibility-https.yml`). Results (Table 8 of the paper:
-`results/feasibility_tls/https/summary.json`, per-request rows in
-`requests.csv`), on a laptop with 8 logical processors, Windows 11 and Docker
-Desktop:
-
-| Detector | Blocked: misuse (of 24) / legitimate (of 172) | IDMS alone, median (p95), ms | Whole request, median (p95), ms | IDMS CPU, mean |
+| Detector | Blocked: misuse (of 24) / legitimate (of 172) | Precision / recall / F1 / FPR | IDMS alone, median (p95), ms | Whole request, median (p95), ms |
 |---|---|---|---|---|
-| None | 0 / 0 | 2.6 (3.5) | 13.3 (15.9) | 6.1% |
-| Rule (control baseline) | 3 / 0 | 2.8 (3.7) | 13.4 (16.3) | 5.9% |
-| Decision tree | 21 / 9 | 3.3 (4.2) | 13.9 (17.6) | 7.3% |
-| SVM | 21 / 0 | 5.5 (6.7) | 16.0 (19.1) | 15.2% |
+| None | 0 / 0 | – / 0.00 / 0.00 / 0% | 2.9 (4.0) | 18.6 (23.5) |
+| Rule (single-rule control baseline) | 3 / 0 | 1.00 / 0.13 / 0.22 / 0% | 3.1 (3.9) | 18.9 (23.6) |
+| Decision tree | 21 / 9 | 0.70 / 0.88 / 0.78 / 5.2% | 3.6 (4.1) | 19.5 (24.9) |
+| SVM | 21 / 0 | 1.00 / 0.88 / 0.93 / 0% | 5.9 (6.4) | 21.9 (35.4) |
 
-The IDMS used about 100 MiB of memory with every detector. The same run over
-plain HTTP, made just before in the same session (`results/feasibility_tls/http/`),
-gave the same outcome for every request and a median latency 1.3 to 1.4 ms
-lower: this is what encryption costs. `results/feasibility/` holds an earlier
-HTTP run from another session (October 2026); latencies differ from one session
-to the next, which is why HTTPS is compared with HTTP of the same session only.
+With the SVM, the IDMS caught 9 of the 12 misuse episodes, the SGMS 6 and both
+layers together all 12, with 3 SGMS false alarms in 18 days. With the IDMS
+stopped, requests were refused after about one second (`IDMS_TIMEOUT`) and no
+device changed state.
 
-With the IDMS
-stopped and the gateway waiting at most one second (`IDMS_TIMEOUT`), requests
-were refused with HTTP 503 after about one second and no device changed state;
-after a restart the next request was executed normally.
+In the load test (Table 8, `results/load_rounds/medians.json`), one IDMS copy
+with the SVM saturated near 100 requests per second; two copies served 100 per
+second without error; beyond about 150 to 200 requests per second the laptop
+itself was full.
 
-Figure 7 of the paper (`results/feasibility_tls/https/latency.png`) shows the latency of
-every request with each detector (boxes: quartiles; whiskers: 5th to 95th
-percentile) and the median latency of the IDMS alone.
-
-The home and its misuse are small and synthetic: these figures show trained
-models running on the request path and what they cost, not detection
-performance on real households.
+Earlier runs, kept for the record: `results/mvp/` (the six requests over HTTP),
+`results/feasibility/` (October 2026, HTTP) and `results/feasibility_tls/`
+(12 November 2026, HTTP and HTTPS, before tokens, signatures and the SGMS were
+added). Latencies differ from one session to the next, so versions are only
+compared within the same session.
 
 ## Reproduce
 
-Requirements: Docker with Docker Compose, and Python 3.11 or later with the
-packages of `requirements.txt` (for the demo script and the tests).
+Requirements: Docker with Docker Compose, Python 3.11 or later, and the `openssl`
+command for the test certificates.
 
-    pip install -r requirements.txt
-    docker compose up -d --build
-    python -m experiments.mvp_demo
-    docker compose down
+    pip install -r requirements.txt -r requirements-ml.txt
+    python -m experiments.feasibility.make_certs    # test certificates and signing keys
+    pytest                                          # the scenarios in one process, without Docker
 
-The same over HTTPS (needs the `openssl` command for the test certificates):
+The keys and certificates are generated locally and are not part of the
+repository.
 
-    python -m experiments.feasibility.make_certs
+Six requests (Table 6):
+
     docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
     FEASIBILITY_TLS=1 python -m experiments.mvp_demo
     docker compose -f docker-compose.yml -f docker-compose.https.yml down
 
-Each request carries a set clock time (simulation mode), so the run gives the same
-outcomes every time; the script exits with an error if any outcome differs from
-the expected one. The same scenarios also run in one process, without Docker:
+Each request carries a set clock time (simulation mode), so the outcomes are the
+same every time; the script stops with an error if one differs.
 
-    pytest
+Detectors, SGMS and failure of the IDMS (Table 7, Figure 7). The trained models
+are included (scikit-learn 1.9.1); the two training scripts rebuild them:
 
-The second run needs scikit-learn as well:
-
-    pip install -r requirements.txt -r requirements-ml.txt
-    python -m experiments.feasibility.train      # optional: the models are included
-    docker compose -f docker-compose.feasibility.yml up -d --build
-    python -m experiments.feasibility.run
-    docker compose -f docker-compose.feasibility.yml down
-    pip install matplotlib                       # for the figure only
-    python -m experiments.feasibility.plot
-
-Over HTTPS, as in the paper (FEASIBILITY_OUT chooses the output folder, also
-for the figure):
-
-    python -m experiments.feasibility.make_certs
+    python -m experiments.feasibility.train          # optional: decision tree and SVM
+    python -m experiments.feasibility.train_sgms     # optional: SGMS
     docker compose -f docker-compose.feasibility.yml -f docker-compose.feasibility-https.yml up -d --build
-    FEASIBILITY_TLS=1 FEASIBILITY_OUT=results/feasibility_tls/https python -m experiments.feasibility.run
+    FEASIBILITY_TLS=1 FEASIBILITY_OUT=results/my_run python -m experiments.feasibility.run
     docker compose -f docker-compose.feasibility.yml -f docker-compose.feasibility-https.yml down
-    FEASIBILITY_OUT=results/feasibility_tls/https python -m experiments.feasibility.plot
+    pip install matplotlib                           # for the figures only
+    FEASIBILITY_OUT=results/my_run python -m experiments.feasibility.plot
 
-Latency and CPU depend on the machine; the outcomes of each request do not.
+The versions without the SGMS, or without tokens, signatures, chained log and
+SGMS, add `docker-compose.feasibility-variants.yml` and set
+`FEASIBILITY_VARIANT=no_sgms` or `FEASIBILITY_VARIANT=plain` (see `run.py`).
+
+The chained trace log of the paper's run can be checked with the public key of
+that run, which is included:
+
+    python -m experiments.feasibility.check_log results/feasibility_d10/https_full_log/traces.jsonl results/feasibility_d10/trace_signing.pub
+
+Variant test (offline, no Docker):
+
+    python -m experiments.feasibility.variant_test
+
+Load test (starts and stops `docker-compose.load.yml` itself):
+
+    python -m experiments.feasibility.load_rounds
+    python -m experiments.feasibility.plot_load
+
+Latency and CPU depend on the machine; the outcome of each request does not.
 
 ## Licence
 

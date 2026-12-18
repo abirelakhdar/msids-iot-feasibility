@@ -1,0 +1,18 @@
+# Variants of the feasibility stack that switch off the security additions
+# (tokens, signatures, chained log, SGMS), to measure what they cost. Added last, after the HTTP or
+# HTTPS files; run.py is told which variant with FEASIBILITY_VARIANT.
+#
+#   plain    VARIANT_SIGNING_KEY= VARIANT_TOKEN_KEY= VARIANT_VERIFY_KEY= VARIANT_SGMS_URL=
+#   no_sgms  the keys as in docker-compose.feasibility.yml, VARIANT_SGMS_URL=
+#
+# An empty setting switches the addition off in the service.
+services:
+  gateway:
+    environment:
+      TRACE_SIGNING_KEY: ${VARIANT_SIGNING_KEY}
+      TOKEN_VERIFY_KEY: ${VARIANT_TOKEN_KEY}
+      SGMS_URL: ${VARIANT_SGMS_URL}
+
+  idms:
+    environment:
+      TRACE_VERIFY_KEY: ${VARIANT_VERIFY_KEY}

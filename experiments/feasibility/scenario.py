@@ -2,7 +2,7 @@
 
 One home, three accounts and three devices, with simple daily habits written by
 hand, and four kinds of misuse injected on some days. Nothing here comes from the
-dataset of the experimental study, which is reported separately.
+dataset of the experimental study: no CASAS schedule, no simulator of that study.
 The requests only serve to show the request path working with trained models and
 to measure what it costs; they say nothing about detection on real households.
 

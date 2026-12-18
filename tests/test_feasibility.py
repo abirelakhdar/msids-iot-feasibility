@@ -57,3 +57,14 @@ def test_the_gateway_waits_the_default_time_unless_told_otherwise(monkeypatch):
     assert importlib.reload(gateway).IDMS_TIMEOUT == 1.0
     monkeypatch.delenv("IDMS_TIMEOUT")
     importlib.reload(gateway)
+
+
+def test_the_variant_days_hold_each_variant_and_the_late_returns():
+    from experiments.feasibility.variants import VARIANTS, generate_variants
+    first, again = generate_variants(), generate_variants()
+    assert first == again
+    kinds = Counter(r["kind"] for r in first)
+    assert all(kinds[k] >= 3 for k in VARIANTS) and kinds["slow_oscillation"] == 18
+    late = [r for r in first if r["kind"] == "late_return"]
+    assert len(late) == 12 and all(r["label"] == 0 for r in late)
+    assert all(r["label"] == 1 for r in first if r["kind"] in VARIANTS)

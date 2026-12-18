@@ -1,8 +1,8 @@
-# Feasibility check of the MSIDS-IoT request path.
+# For the minimal prototype of the architecture paper only:
 #
-#     docker compose up -d --build
+#     docker compose -f docker-compose.yml up -d --build
 #     python -m experiments.mvp_demo
-#     docker compose down
+#     docker compose -f docker-compose.yml down
 #
 # The IDMS holds a placeholder policy (experiments/mvp/rules.json): one rule,
 # no learned model. The IDMS and the DCMS are published on the loopback

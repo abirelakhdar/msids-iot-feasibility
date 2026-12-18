@@ -1,6 +1,8 @@
 # Feasibility check of the architecture paper, with trained models (Section 4.2):
 #
+#     python -m experiments.feasibility.make_certs
 #     python -m experiments.feasibility.train
+#     python -m experiments.feasibility.train_sgms
 #     docker compose -f docker-compose.feasibility.yml up -d --build
 #     python -m experiments.feasibility.run
 #     docker compose -f docker-compose.feasibility.yml down
@@ -8,9 +10,13 @@
 # Separate project name and ports, so it never touches the other stacks. The
 # IDMS carries scikit-learn (Dockerfile.idms-ml) and loads its detectors from
 # experiments/feasibility/models; the run exchanges them through its endpoint.
-# The IDMS and the DCMS are published on the loopback interface for the run
-# (detector exchange, reset, device states); in the architecture only the
-# gateway is reachable. Simulation mode lets each request carry its clock time.
+# The IDMS, the DCMS, the UMMS and the SGMS are published on the loopback interface for the
+# run (detector exchange, resets, device states, alerts); in the architecture only
+# the gateway is reachable. Simulation mode lets each request carry its clock time.
+#
+# the gateway signs the traces and keeps a chained log;
+# requests need a token from the UMMS; the SGMS receives every finished trace.
+# Each container is given only the key files it needs (make_certs.py).
 name: msids-feasibility
 
 services:
@@ -23,14 +29,22 @@ services:
       UMMS_URL: http://umms:8003
       IDMS_URL: http://idms:8001
       DCMS_URL: http://dcms:8002
-      TRACE_LOG: /tmp/feasibility/traces.jsonl
+      SGMS_URL: http://sgms:8004
+      TRACE_LOG: /app/out/traces.jsonl
+      TRACE_SIGNING_KEY: /keys/trace_signing.key
+      TOKEN_VERIFY_KEY: /keys/token_signing.pub
       SIMULATION_MODE: "1"
       # fail fast and closed if the IDMS does not answer
       IDMS_TIMEOUT: "1"
+    volumes:
+      - ./experiments/feasibility/tls/trace_signing.key:/keys/trace_signing.key:ro
+      - ./experiments/feasibility/tls/token_signing.pub:/keys/token_signing.pub:ro
+      - ${FEASIBILITY_LOG_DIR:-./results/feasibility_log}:/app/out
     depends_on:
       - umms
       - idms
       - dcms
+      - sgms
 
   idms:
     build:
@@ -44,8 +58,10 @@ services:
       IDMS_DETECTOR: rules
       IDMS_MODELS: /app/feasibility_models
       IDMS_ENFORCE: "1"
+      TRACE_VERIFY_KEY: /keys/trace_signing.pub
     volumes:
       - ./experiments/feasibility/models:/app/feasibility_models:ro
+      - ./experiments/feasibility/tls/trace_signing.pub:/keys/trace_signing.pub:ro
 
   dcms:
     build: .
@@ -58,3 +74,28 @@ services:
   umms:
     build: .
     command: uvicorn umms.main:app --host 0.0.0.0 --port 8003 --log-level warning
+    ports:
+      - "127.0.0.1:8403:8003"
+    environment:
+      SIMULATION_MODE: "1"
+      UMMS_ACCOUNTS: /keys/accounts.json
+      UMMS_TOKEN_KEY: /keys/token_signing.key
+    volumes:
+      - ./experiments/feasibility/tls/accounts.json:/keys/accounts.json:ro
+      - ./experiments/feasibility/tls/token_signing.key:/keys/token_signing.key:ro
+
+  sgms:
+    build:
+      context: .
+      dockerfile: Dockerfile.idms-ml
+    command: uvicorn sgms.main:app --host 0.0.0.0 --port 8004 --log-level warning
+    ports:
+      - "127.0.0.1:8404:8004"
+    environment:
+      SIMULATION_MODE: "1"
+      SGMS_MODELS: /app/feasibility_models/sgms.pkl
+      TRACE_VERIFY_KEY: /keys/trace_signing.pub
+      UMMS_URL: http://umms:8003
+    volumes:
+      - ./experiments/feasibility/models:/app/feasibility_models:ro
+      - ./experiments/feasibility/tls/trace_signing.pub:/keys/trace_signing.pub:ro

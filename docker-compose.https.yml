@@ -1,4 +1,4 @@
-# The six requests of the first check with HTTPS on every hop, added on top of docker-compose.yml:
+# The minimal prototype with HTTPS on every hop, added on top of docker-compose.yml:
 #
 #     python -m experiments.feasibility.make_certs
 #     docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
@@ -7,7 +7,9 @@
 #
 # Same images, policy and ports; each service serves HTTPS with the test
 # certificate, the gateway verifies the others against the test authority, and
-# the traces are written to results/mvp_https.
+# the traces are written to results/mvp_https. As in the feasibility check
+#, requests need a token from the UMMS and the gateway
+# signs the traces and chains its log. Each container gets only the files it needs.
 services:
   gateway:
     command: uvicorn gateway.main:app --host 0.0.0.0 --port 8000 --log-level warning --ssl-keyfile /certs/server.key --ssl-certfile /certs/server.pem
@@ -16,22 +18,42 @@ services:
       IDMS_URL: https://idms:8001
       DCMS_URL: https://dcms:8002
       SSL_CERT_FILE: /certs/ca.pem
+      TRACE_SIGNING_KEY: /keys/trace_signing.key
+      TOKEN_VERIFY_KEY: /keys/token_signing.pub
     volumes:
       - ./results/mvp_https:/app/out
-      - ./experiments/feasibility/tls:/certs:ro
+      - ./experiments/feasibility/tls/ca.pem:/certs/ca.pem:ro
+      - ./experiments/feasibility/tls/server.pem:/certs/server.pem:ro
+      - ./experiments/feasibility/tls/server.key:/certs/server.key:ro
+      - ./experiments/feasibility/tls/trace_signing.key:/keys/trace_signing.key:ro
+      - ./experiments/feasibility/tls/token_signing.pub:/keys/token_signing.pub:ro
 
   idms:
     command: uvicorn idms.main:app --host 0.0.0.0 --port 8001 --log-level warning --ssl-keyfile /certs/server.key --ssl-certfile /certs/server.pem
+    environment:
+      TRACE_VERIFY_KEY: /keys/trace_signing.pub
     volumes:
       - ./experiments/mvp:/app/mvp:ro
-      - ./experiments/feasibility/tls:/certs:ro
+      - ./experiments/feasibility/tls/ca.pem:/certs/ca.pem:ro
+      - ./experiments/feasibility/tls/server.pem:/certs/server.pem:ro
+      - ./experiments/feasibility/tls/server.key:/certs/server.key:ro
+      - ./experiments/feasibility/tls/trace_signing.pub:/keys/trace_signing.pub:ro
 
   dcms:
     command: uvicorn dcms.main:app --host 0.0.0.0 --port 8002 --log-level warning --ssl-keyfile /certs/server.key --ssl-certfile /certs/server.pem
     volumes:
-      - ./experiments/feasibility/tls:/certs:ro
+      - ./experiments/feasibility/tls/ca.pem:/certs/ca.pem:ro
+      - ./experiments/feasibility/tls/server.pem:/certs/server.pem:ro
+      - ./experiments/feasibility/tls/server.key:/certs/server.key:ro
 
   umms:
     command: uvicorn umms.main:app --host 0.0.0.0 --port 8003 --log-level warning --ssl-keyfile /certs/server.key --ssl-certfile /certs/server.pem
+    environment:
+      UMMS_ACCOUNTS: /keys/accounts.json
+      UMMS_TOKEN_KEY: /keys/token_signing.key
     volumes:
-      - ./experiments/feasibility/tls:/certs:ro
+      - ./experiments/feasibility/tls/ca.pem:/certs/ca.pem:ro
+      - ./experiments/feasibility/tls/server.pem:/certs/server.pem:ro
+      - ./experiments/feasibility/tls/server.key:/certs/server.key:ro
+      - ./experiments/feasibility/tls/accounts.json:/keys/accounts.json:ro
+      - ./experiments/feasibility/tls/token_signing.key:/keys/token_signing.key:ro
